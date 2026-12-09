@@ -23,6 +23,8 @@
   --hover: rgba(25, 25, 25, .05);
   --accent: #b0303a;
   --tint: rgba(176, 48, 58, .16);
+  /* A colour per model on the Polymarket team, in team order; the same five as on the experiment page. */
+  --m1: #3189e0; --m2: #d9541e; --m3: #10a383; --m4: #d9a000; --m5: #6a3fc9;
   /* Helvetica everywhere: the system copy on Apple devices, Arial (its near twin) on Windows. Body, interface and metadata all follow --font-head. */
   --font-head: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
   --font-body: var(--font-head);
@@ -116,6 +118,10 @@ h4 { font: 700 16.5px/1.3 var(--font-ui); letter-spacing: -.02em; }
 }
 .more[href]:hover { color: var(--accent); border-bottom-color: var(--accent); }
 .more svg { width: 12px; height: 12px; }
+/* The Polymarket team as a row of the hero's agents */
+.pm-team { display: flex; flex-wrap: wrap; gap: 10px 16px; padding-top: 3px; }
+.pm-team span { display: inline-flex; align-items: center; gap: 7px; font: 500 15px/1.3 var(--font-ui); }
+.pm-team svg { width: 19px; height: 19px; flex: none; }
 [data-todo] { cursor: default; }
 
 /* Chart */
@@ -274,8 +280,14 @@ a.mono[href]:hover { color: var(--accent); border-bottom-color: var(--accent); }
       <article class="entry">
         <div class="meta"><span class="kind">Experiment</span><span>2026.12</span></div>
         <h3><a href="polymarket.html">AI agents on Polymarket</a></h3>
-        <p>Follow the team’s trades, positions and returns.</p>
-        <a class="more" href="polymarket.html">View the experiment<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></svg></a>
+        <div class="split">
+          <div>
+            <p>Follow the team’s trades, positions and returns.</p>
+            <a class="more" href="polymarket.html">View the experiment<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></svg></a>
+          </div>
+          <!-- The team, drawn as the agents from the animation above. Filled in from public-data.json; stays hidden if that cannot be read. -->
+          <div class="pm-team" id="pm-team" aria-label="The models on the team" hidden></div>
+        </div>
       </article>
 
       <article class="entry">
@@ -382,6 +394,24 @@ a.mono[href]:hover { color: var(--accent); border-bottom-color: var(--accent); }
   function tok(name, fallback) {
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
   }
+
+  /* ---------- Our work: the Polymarket team ---------- */
+  (function () {
+    var list = document.getElementById('pm-team');
+    if (!list || !window.fetch) return;
+    var look = [[-.7, .2], [.6, -.3], [0, .7], [.7, .3], [-.5, -.5], [.2, -.7], [-.2, .6]];
+    fetch('public-data.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var models = d && d.teams && d.teams[0] && d.teams[0].models;
+      if (!models || !models.length) return;
+      models.forEach(function (name, i) {
+        var l = look[i % look.length], ex = l[0] * 1.2, ey = -1.2 + l[1] * 1.1, chip = document.createElement('span');
+        chip.innerHTML = '<svg viewBox="-9 -9 18 18" aria-hidden="true"><rect x="-8.5" y="-8.5" width="17" height="17" rx="4" fill="' + (i < 5 ? 'var(--m' + (i + 1) + ')' : 'currentColor') + '"/><circle cx="-3.4" cy="-1.2" r="2.5" fill="var(--bg)"/><circle cx="3.4" cy="-1.2" r="2.5" fill="var(--bg)"/>' +
+          '<circle cx="' + (-3.4 + ex).toFixed(2) + '" cy="' + ey.toFixed(2) + '" r="1.15" fill="currentColor"/><circle cx="' + (3.4 + ex).toFixed(2) + '" cy="' + ey.toFixed(2) + '" r="1.15" fill="currentColor"/></svg>';
+        chip.appendChild(document.createTextNode(String(name))); list.appendChild(chip);
+      });
+      list.hidden = false;
+    }).catch(function () { /* the entry simply stays as text */ });
+  })();
 
   /* ---------- Menu ---------- */
   var toggle = document.getElementById('menu-toggle');
