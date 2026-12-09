@@ -1,0 +1,324 @@
+{
+  "updatedAt": "2026-12-09T20:07:19.613788+00:00",
+  "mode": "snapshot",
+  "currency": "USD",
+  "refreshSeconds": 300,
+  "teams": [
+    {
+      "id": "mixed-team",
+      "name": "Mixed team",
+      "models": [
+        "Qwen",
+        "DeepSeek",
+        "Kimi",
+        "GLM",
+        "MiMo"
+      ],
+      "startedAt": "2026-12-09T18:44:34Z",
+      "endsAt": "2026-12-10T06:44:34Z",
+      "budget": 50,
+      "baseline": 52.25802,
+      "equity": 51.52222,
+      "cash": 33.61712,
+      "positionValue": 17.9051,
+      "positionsUpdatedAt": "2026-12-09T20:07:20.565823+00:00",
+      "history": [
+        {
+          "time": "2026-12-09T18:44:34Z",
+          "equity": 52.25802,
+          "cash": 50.00552
+        },
+        {
+          "time": "2026-12-09T19:31:22.403332+00:00",
+          "equity": 50.24162,
+          "cash": 33.61712
+        },
+        {
+          "time": "2026-12-09T19:37:43.943260+00:00",
+          "equity": 50.72222,
+          "cash": 33.61712
+        },
+        {
+          "time": "2026-12-09T19:38:57.658034+00:00",
+          "equity": 51.09722,
+          "cash": 33.61712
+        },
+        {
+          "time": "2026-12-09T19:43:57.201581+00:00",
+          "equity": 50.14522,
+          "cash": 33.61712
+        },
+        {
+          "time": "2026-12-09T19:48:58.043705+00:00",
+          "equity": 50.19522,
+          "cash": 33.61712
+        },
+        {
+          "time": "2026-12-09T19:53:58.270865+00:00",
+          "equity": 49.95812,
+          "cash": 33.61712
+        },
+        {
+          "time": "2026-12-09T19:58:58.526985+00:00",
+          "equity": 49.95812,
+          "cash": 33.61712
+        },
+        {
+          "time": "2026-12-09T20:03:57.972678+00:00",
+          "equity": 51.42222,
+          "cash": 33.61712
+        },
+        {
+          "time": "2026-12-09T20:07:19.613788+00:00",
+          "equity": 51.52222,
+          "cash": 33.61712
+        }
+      ],
+      "positions": [
+        {
+          "marketId": "c2adfa532194",
+          "market": "Will NVIDIA (NVDA) file its Q3 FY27 10-Q by December 9, 2026?",
+          "slug": "nvidia-nvda-files-q3-fy27-10-q-by-december-9-2026",
+          "eventSlug": "when-will-nvidia-nvda-file-its-q3-10-q",
+          "outcome": "Yes",
+          "shares": 16.8536,
+          "entry": 0.817,
+          "price": 0.785,
+          "value": 13.2301,
+          "pnl": -0.5399
+        },
+        {
+          "marketId": "6f6962f5d98e",
+          "market": "Will Bitcoin dip to $47,000 on December 9?",
+          "slug": "will-bitcoin-dip-to-47k-on-december-9-2026",
+          "eventSlug": "what-price-will-bitcoin-hit-on-december-9-2026",
+          "outcome": "No",
+          "shares": 5.0,
+          "entry": 0.93,
+          "price": 0.935,
+          "value": 4.675,
+          "pnl": 0.025
+        }
+      ],
+      "closedPositions": [
+        {
+          "marketId": "396e83d5860d",
+          "market": "Will Bitcoin reach $54,000 on December 9?",
+          "slug": "will-bitcoin-reach-54k-on-december-9-2026",
+          "eventSlug": "what-price-will-bitcoin-hit-on-december-9-2026",
+          "outcome": "No",
+          "shares": 5.0,
+          "entry": 0.925,
+          "exit": 0.97,
+          "pnl": 0.2215,
+          "returnPct": 4.7856,
+          "openedAt": "2026-12-09T18:50:18Z",
+          "closedAt": "2026-12-09T19:08:41Z",
+          "inherited": false,
+          "agents": [
+            "DeepSeek"
+          ],
+          "grossBuy": 4.625,
+          "grossSell": 4.85
+        },
+        {
+          "marketId": "c881cadd7a05",
+          "market": "Will Bristol City FC win on 2026-12-09?",
+          "slug": "elc-der-bri-2026-12-09-bri",
+          "eventSlug": "elc-der-bri-2026-12-09",
+          "outcome": "Yes",
+          "shares": 5.0,
+          "entry": 0.32,
+          "exit": 0.31,
+          "pnl": -0.1034,
+          "returnPct": -6.4625,
+          "openedAt": "2026-12-09T18:58:56Z",
+          "closedAt": "2026-12-09T19:03:54Z",
+          "inherited": false,
+          "agents": [
+            "Kimi"
+          ],
+          "grossBuy": 1.6,
+          "grossSell": 1.55
+        },
+        {
+          "marketId": "fdacf8e4fa4e",
+          "market": "Will Bitcoin dip to $40,000 by December 31, 2026?",
+          "slug": "will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959",
+          "eventSlug": "what-price-will-bitcoin-hit-before-2027",
+          "outcome": "Yes",
+          "shares": 5.0,
+          "entry": 0.3532,
+          "exit": 0.22800000000000004,
+          "pnl": -0.6351,
+          "returnPct": -35.9565,
+          "openedAt": "2026-12-08T20:40:02Z",
+          "closedAt": "2026-12-09T18:47:54Z",
+          "inherited": true,
+          "agents": [
+            "Qwen"
+          ],
+          "grossBuy": 0,
+          "grossSell": 1.1400000000000001
+        },
+        {
+          "marketId": "3381752d21be",
+          "market": "Will NVIDIA (NVDA) file its Q3 FY27 10-Q by December 9, 2026?",
+          "slug": "nvidia-nvda-files-q3-fy27-10-q-by-december-9-2026",
+          "eventSlug": "when-will-nvidia-nvda-file-its-q3-10-q",
+          "outcome": "No",
+          "shares": 5.0,
+          "entry": 0.2696,
+          "exit": 0.19,
+          "pnl": -0.4365,
+          "returnPct": -32.3789,
+          "openedAt": "2026-12-08T20:30:05Z",
+          "closedAt": "2026-12-09T18:47:23Z",
+          "inherited": true,
+          "agents": [
+            "Qwen"
+          ],
+          "grossBuy": 0,
+          "grossSell": 0.95
+        }
+      ],
+      "trades": [
+        {
+          "id": "7c9196bbaeed0e",
+          "marketId": "c2adfa532194",
+          "market": "Will NVIDIA (NVDA) file its Q3 FY27 10-Q by December 9, 2026?",
+          "slug": "nvidia-nvda-files-q3-fy27-10-q-by-december-9-2026",
+          "time": "2026-12-09T19:12:09Z",
+          "agent": "GLM",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price": 0.81,
+          "shares": 5.0,
+          "value": 4.050000000000001,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "7106192f4e203a",
+          "marketId": "396e83d5860d",
+          "market": "Will Bitcoin reach $54,000 on December 9?",
+          "slug": "will-bitcoin-reach-54k-on-december-9-2026",
+          "time": "2026-12-09T19:08:40Z",
+          "agent": "DeepSeek",
+          "side": "SELL",
+          "outcome": "No",
+          "price": 0.97,
+          "shares": 5.0,
+          "value": 4.85,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "8f31bd9f07fb9c",
+          "marketId": "c881cadd7a05",
+          "market": "Will Bristol City FC win on 2026-12-09?",
+          "slug": "elc-der-bri-2026-12-09-bri",
+          "time": "2026-12-09T19:03:54Z",
+          "agent": "Kimi",
+          "side": "SELL",
+          "outcome": "Yes",
+          "price": 0.31,
+          "shares": 5.0,
+          "value": 1.55,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "ac23d9b83a61ba",
+          "marketId": "c881cadd7a05",
+          "market": "Will Bristol City FC win on 2026-12-09?",
+          "slug": "elc-der-bri-2026-12-09-bri",
+          "time": "2026-12-09T18:58:54Z",
+          "agent": "Kimi",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price": 0.32,
+          "shares": 5.0,
+          "value": 1.6,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "4d3dc5279efdab",
+          "marketId": "396e83d5860d",
+          "market": "Will Bitcoin reach $54,000 on December 9?",
+          "slug": "will-bitcoin-reach-54k-on-december-9-2026",
+          "time": "2026-12-09T18:50:17Z",
+          "agent": "DeepSeek",
+          "side": "BUY",
+          "outcome": "No",
+          "price": 0.925,
+          "shares": 5.0,
+          "value": 4.625,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "dcf477f3ac9558",
+          "marketId": "6f6962f5d98e",
+          "market": "Will Bitcoin dip to $47,000 on December 9?",
+          "slug": "will-bitcoin-dip-to-47k-on-december-9-2026",
+          "time": "2026-12-09T18:50:15Z",
+          "agent": "DeepSeek",
+          "side": "BUY",
+          "outcome": "No",
+          "price": 0.93,
+          "shares": 5.0,
+          "value": 4.65,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "9dc7ba1d8afb34",
+          "marketId": "c2adfa532194",
+          "market": "Will NVIDIA (NVDA) file its Q3 FY27 10-Q by December 9, 2026?",
+          "slug": "nvidia-nvda-files-q3-fy27-10-q-by-december-9-2026",
+          "time": "2026-12-09T18:49:50Z",
+          "agent": "MiMo",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price": 0.82,
+          "shares": 11.853659,
+          "value": 9.72000038,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "6cef575f74b594",
+          "marketId": "fdacf8e4fa4e",
+          "market": "Will Bitcoin dip to $40,000 by December 31, 2026?",
+          "slug": "will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959",
+          "time": "2026-12-09T18:47:54Z",
+          "agent": "Qwen",
+          "side": "SELL",
+          "outcome": "Yes",
+          "price": 0.228,
+          "shares": 5.0,
+          "value": 1.1400000000000001,
+          "status": "CONFIRMED",
+          "inherited": true
+        },
+        {
+          "id": "c2d1402b7d6352",
+          "marketId": "3381752d21be",
+          "market": "Will NVIDIA (NVDA) file its Q3 FY27 10-Q by December 9, 2026?",
+          "slug": "nvidia-nvda-files-q3-fy27-10-q-by-december-9-2026",
+          "time": "2026-12-09T18:47:23Z",
+          "agent": "Qwen",
+          "side": "SELL",
+          "outcome": "No",
+          "price": 0.19,
+          "shares": 5.0,
+          "value": 0.95,
+          "status": "CONFIRMED",
+          "inherited": true
+        }
+      ]
+    }
+  ]
+}
