@@ -67,10 +67,11 @@ svg, canvas, img { display: block; max-width: 100%; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand-mark { position: relative; z-index: 1; height: 32px; width: auto; flex: none; overflow: visible; }
 /* While the golem fetches the name (see the script), each letter is its own box and turns about its feet. */
-.brand-word .l { display: inline-block; transform-origin: calc(50% - .17em) 88%; }
+.brand-word .l { display: inline-block; transform-origin: calc(50% + .65px) 88%; }
 .intro .bar .brand-word { visibility: hidden; }
-/* The name in the page's own typeface, light and widely spaced like the logo artwork. */
-.brand-word { font: 500 14px/1 var(--font-head); letter-spacing: .34em; text-transform: uppercase; margin-right: -.34em; color: var(--ink); }
+/* The name: always Helvetica Neue, heavy and set tight, whatever typeface the rest of the page uses.
+   It keeps the Mac's standard text rendering: the page-wide "antialiased" setting would draw it about a tenth thinner. */
+.brand-word { font: 800 26px/1 "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif; letter-spacing: -1.3px; text-transform: lowercase; color: #191919; -webkit-font-smoothing: auto; }
 .bar-nav { display: flex; align-items: center; gap: 30px; }
 .bar-nav a {
   display: block; padding: 6px 0; border-bottom: 2px solid transparent;
@@ -527,8 +528,8 @@ a.mono[href]:hover { color: var(--accent); border-bottom-color: var(--accent); }
     }
 
     /* The letters, worked out once for every frame. Each stays in the heap until the line in front of it pulls tight. */
-    var tilt = [-18, 12, -24, 20, -10, 26, -15], lie = [1, 0, 1.5, .5, 1, 0, 1];
-    var pile = f.map(function (x, i) { return XG + x * .5 + (i % 2 ? 1.5 : -1) * u; });
+    var tilt = [-11, 8, -14, 10, -7, 13, -9], lie = [1, 0, 1.5, .5, 1, 0, 1];
+    var pile = f.map(function (x, i) { return XG + x * .9 + (i % 2 ? -1.5 : 1.5) * u; });
     var st = ls.map(function (_, i) { return { a: pile[i], r: tilt[i % 7], y: lie[i % 7] * u }; }), frames = [];
     for (var t = 0; t <= T.end + DT; t += DT) {
       var p = pose(t), row = [];
