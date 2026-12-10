@@ -195,6 +195,50 @@ h1{font-size:31px;line-height:1.08;margin:10px 0 14px}
 .pending-copy{color:var(--ink-2);font-size:17px;max-width:460px;margin:0;line-height:1.55}
 .archive-link{display:inline-block;margin-top:28px;font-size:15px;border-bottom:1px solid var(--ink);padding-bottom:4px}
 @media(max-width:700px){.run-picker{display:block}.run-picker label{display:block;margin-bottom:8px}.run-picker select{width:100%}.pending-title{font-size:26px}}
+/* Activity uses the same frame, type and palette as the financial view. */
+:root{--feed-body:16px;--feed-small:13px;--feed-title:20px;--feed-gap:22px}
+#teamActivity{scroll-margin-top:calc(var(--bar-h) + 12px)}
+.feed-overview{border-left:2px solid var(--accent);padding:0 0 0 22px;margin:0 0 32px}
+.feed-kicker{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;font-size:var(--feed-small);color:var(--ink-2)}
+.feed-kicker strong{font-weight:500;color:var(--ink)}
+.feed-overview h3{font-size:var(--feed-title);font-weight:600;letter-spacing:-.02em;margin:10px 0}
+.feed-overview p{font-size:var(--feed-body);line-height:1.65;margin:8px 0;max-width:46em}
+.feed-plan{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.feed-plan button{font-size:var(--feed-small);padding:0;border-bottom:1px solid var(--line)}
+.feed-plan blockquote{margin:10px 0 8px;font-size:var(--feed-body);line-height:1.6;color:var(--ink-2)}
+.feed-controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.feed-mode{display:flex;gap:20px}
+.feed-mode button{padding:4px 0;font-size:14px;color:var(--ink-2);border-bottom:1px solid transparent}
+.feed-mode button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.feed-filters{display:flex;flex-wrap:wrap;gap:10px}
+.feed-filters select{font-size:14px;max-width:180px;padding:8px 25px 8px 10px}
+.feed-count{color:var(--ink-2);font-size:var(--feed-small);margin:14px 0}
+.feed-list{list-style:none;padding:0;margin:0}
+.feed-item{border-bottom:1px solid var(--line);padding:var(--feed-gap) 0}
+.feed-item details>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:66px minmax(0,1fr) 20px;gap:16px;align-items:start}
+.feed-item details>summary::-webkit-details-marker{display:none}
+.feed-time{font-size:var(--feed-small);color:var(--ink-2);padding-top:3px}
+.feed-time small{display:block;font-size:11px;margin-top:4px}
+.feed-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:var(--feed-small);color:var(--ink-2);margin:0 0 7px}
+.feed-meta .feed-agent{font-weight:500;color:var(--ink)}
+.feed-item h3{margin:0;font-size:17px;line-height:1.45;font-weight:500;overflow-wrap:anywhere}
+.feed-plus{font-size:20px;color:var(--ink-2);line-height:1.2}
+.feed-item details[open] .feed-plus{font-size:0}
+.feed-item details[open] .feed-plus::after{content:'−';font-size:20px}
+.feed-detail{margin:18px 36px 0 82px;font-size:var(--feed-body);line-height:1.65;overflow-wrap:anywhere}
+.feed-detail blockquote,.feed-detail .feed-record{margin:0 0 16px;white-space:pre-wrap}
+.feed-detail blockquote{border-left:1px solid var(--line);padding-left:18px}
+.feed-detail .feed-evidence{font-size:var(--feed-small);color:var(--ink-2);margin:14px 0}
+.feed-detail a,.feed-detail button{font-size:14px;border-bottom:1px solid var(--line);padding:0;margin-right:14px}
+.feed-more{margin-top:24px;padding:10px 16px;border:1px solid var(--line);font-size:14px}
+.feed-empty{font-size:var(--feed-body);padding:30px 0;color:var(--ink-2)}
+.feed-status{font-size:var(--feed-small);color:var(--ink-2);margin:0 0 16px}
+@media(max-width:767px){.feed-overview{padding-left:16px}.feed-controls{align-items:stretch}.feed-filters{width:100%}.feed-filters label{flex:1;min-width:0}.feed-filters select{width:100%;max-width:100%}.feed-item details>summary{grid-template-columns:45px minmax(0,1fr) 14px;gap:10px}.feed-detail{margin-left:55px;margin-right:0}.feed-item h3{font-size:16px}.feed-time small{font-size:10px}.feed-overview h3{font-size:20px}}
+
+.feed-market-label{font-size:var(--feed-small);line-height:1.5;color:var(--ink-2);margin:6px 0 0}
+
+.feed-overview p.feed-current{font-size:14px;color:var(--ink-2)}
+
 </style>
 </head>
 <body>
@@ -232,6 +276,24 @@ h1{font-size:31px;line-height:1.08;margin:10px 0 14px}
 <div hidden><span id="allocation"></span><span id="allocatedPercent"></span><div id="allocationMarkets"></div><span id="fillCount"></span></div>
 <section class="sec ledger" id="activity" aria-labelledby="ledgerHeading"><div class="rail"><h2 id="ledgerHeading">Positions</h2></div><div class="col"><div class="ledger-top"><div class="tabs" role="tablist" aria-label="Activity"><button role="tab" id="positionsTab" aria-selected="true" aria-controls="ledgerPanel" data-tab="positions">Open<span class="count" id="openCount">0</span></button><button role="tab" id="closedTab" aria-selected="false" aria-controls="ledgerPanel" data-tab="closed" tabindex="-1">Closed<span class="count" id="closedCount">0</span></button><button role="tab" id="tradesTab" aria-selected="false" aria-controls="ledgerPanel" data-tab="trades" tabindex="-1">Trades<span class="count" id="tradeCount">0</span></button></div><div class="filters"><label class="search-wrap"><span aria-hidden="true">⌕</span><span class="sr-only">Search markets</span><input id="search" type="search" placeholder="Find a market" autocomplete="off"></label><label id="agentFilterLabel" hidden><span class="sr-only">Filter trades by model</span><select id="agentFilter"><option value="all">All models</option></select></label></div></div>
 <div id="closedSummary" class="result-summary" hidden><div class="result-filters" aria-label="Filter closed positions"><button data-result="all" aria-pressed="true">All <span id="closedAllCount"></span></button><button data-result="profit" aria-pressed="false">Profit <span id="closedProfitCount"></span></button><button data-result="loss" aria-pressed="false">Loss <span id="closedLossCount"></span></button></div><div class="result-scope" id="closedScope"></div></div><div class="table-wrap" id="ledgerPanel" role="tabpanel" aria-labelledby="positionsTab"><table><caption class="sr-only" id="tableCaption">Current open positions</caption><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div><div class="ledger-foot"><span id="tableCount"></span><span id="tableNote">Click a market for details ↗</span></div></div></section>
+<section class="sec" id="teamActivity" aria-labelledby="feedHeading">
+ <div class="rail"><h2 id="feedHeading">Activity</h2></div>
+ <div class="col">
+  <div class="feed-overview" id="feedOverview" hidden></div>
+  <p class="feed-status" id="feedStatus" role="status">Loading activity…</p>
+  <div class="feed-controls">
+   <div class="feed-mode" role="group" aria-label="Activity view"><button data-feed-mode="highlights" aria-pressed="true">Highlights</button><button data-feed-mode="all" aria-pressed="false">All activity</button></div>
+   <div class="feed-filters">
+    <label><span class="sr-only">Filter activity by agent</span><select id="feedAgent"><option value="all">All agents</option></select></label>
+    <label><span class="sr-only">Filter activity by market</span><select id="feedMarket"><option value="all">All markets</option></select></label>
+   </div>
+  </div>
+  <p class="feed-count" id="feedCount"></p>
+  <ol class="feed-list" id="feedList"></ol>
+  <button class="feed-more" id="feedMore" hidden>Show more</button>
+ </div>
+</section>
+
 <section class="sec" id="methodSection" aria-labelledby="methodHeading"><div class="rail"><h2 id="methodHeading">Method</h2></div><div class="col"><details class="method"><summary>How the numbers are calculated</summary><p id="methodText"></p><p>The portfolio total and individual positions are sampled separately, so small price differences can occur between them. Open positions use the prices reported when they were retrieved. Their displayed value is an estimate, not a guaranteed sale price. Trade amounts are gross fill values. Only completed fills are listed; pending and rejected orders are excluded. Dashed chart segments connect recorded observations and do not show every price movement between them. <span id="closedAccounting">Closed-position P&L comes from the provider’s realized accounting, including its fee treatment. It covers the whole holding period; positions opened before this run are marked separately.</span> Entry and exit prices are fill averages when available. All times are UTC.</p></details>
 <p class="disclaimer">Recorded trading activity on Polymarket. Not affiliated with Polymarket.</p></div></section>
 </div>
@@ -315,7 +377,7 @@ function updateStamp(){
  const old=Date.now()-Date.parse(recorded)>10*60000;$('#stamp').innerHTML=`<strong><span class="dot"></span>${fetchFailed?'Refresh unavailable':old?'Last available snapshot':'Latest snapshot'}</strong>${esc(dt(recorded,true))} UTC`;
 }
 function renderResults(){const delta=team.equity-team.baseline;$('#loading').hidden=true;$('#dashboard').hidden=false;set('#teamName',team.name);$('#models').innerHTML=teamChips();set('#setup',`${team.agentCount??team.models.length} agents, ${team.models.length} model${team.models.length===1?'':'s'}`);if(Number.isFinite(Date.parse(team.startedAt)))set('#runMonth',team.startedAt.slice(0,7).replace('-','.'));renderRun();renderClosed();set('#equity',money(team.equity));set('#return',pct(delta/team.baseline*100));$('#return').classList.toggle('negative',delta<0);$('#return').classList.toggle('positive',delta>0);set('#profit',signed(delta)+' since start');set('#positionValue',money(team.positionValue));set('#cash',money(team.cash));set('#positionCount',team.positions.length+' open position'+(team.positions.length===1?'':'s'));const allocation=team.equity>0?team.positionValue/team.equity*100:0;$('#allocation').style.width=Math.max(0,Math.min(100,allocation))+'%';set('#allocatedPercent',allocation.toFixed(1)+'%');set('#cashPercent',(team.equity>0?team.cash/team.equity*100:0).toFixed(1)+'%');set('#started',dt(team.startedAt,true)+' UTC');set('#ends',dt(team.endsAt,true)+' UTC');set('#fillCount',team.trades.length);set('#openCount',team.positions.length);set('#tradeCount',team.trades.length);set('#closedCount',team.closedPositions.length);renderClosedSummary();renderAllocation();const previous=$('#agentFilter').value;$('#agentFilter').innerHTML=`<option value="all">All ${team.agents?'agents':'models'}</option>`+roster().map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');$('#agentFilter').value=roster().includes(previous)?previous:'all';set('#methodText',`This team shares one wallet. Portfolio value is cash plus the marked value of open positions. The starting wallet was worth ${money(team.baseline)}, including ${money(team.baselineCash??team.history[0].cash)} in cash and positions carried over from before this run. Return is the change from that starting value, not from the $${team.budget} team budget. Deposits or withdrawals during the run would require a return adjustment. Trade attribution identifies the submitting model; it does not create separate model portfolios.`);renderChart();renderTable()}
-function render(){
+function render(){renderActivity();
  const pending=team.status==='not_started';$('#loading').hidden=true;$('#dashboard').hidden=false;
  for(const id of ['performance','chartSection','activity','methodSection'])$('#'+id).hidden=pending;
  $('#pendingRun').hidden=!pending;
@@ -355,7 +417,77 @@ new ResizeObserver(()=>{if(team)renderChart()}).observe($('#chart'));
 const toggle=$('#menu-toggle');function setMenu(open){document.body.classList.toggle('menu-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'Close':'Menu'}
 toggle.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));$('#menu').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});addEventListener('resize',()=>{if(innerWidth>767)setMenu(false)});
 $('#runSelect').addEventListener('change',e=>selectRun(e.target.value));$('#archiveLink').addEventListener('click',e=>{e.preventDefault();selectRun('mixed-team')});
-load();setInterval(()=>{if(!document.hidden)load()},60000);setInterval(()=>{updateStamp();renderRun()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+const activityCache=new Map();
+const ACTIVITY_URL='https://albanie-c8-jennifer-ares--golemet-polymarket-activity-feed.us-east.modal.run/activity.json';
+let activityFetching=false,activityFailed=false,activityMode='highlights',activityLimit=12,activityRun=null,activitySignature='';
+const openedActivity=new Set();
+function safeActivityURL(raw){try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null}catch{return null}}
+function validateActivity(d){
+ if(d?.schemaVersion!==1||typeof d.runId!=='string'||!Number.isFinite(Date.parse(d.updatedAt))||!Array.isArray(d.events)||d.events.length>2000||!Array.isArray(d.markets))throw Error('Invalid activity');
+ if(!d.summary||typeof d.summary.text!=='string'||!Number.isFinite(Date.parse(d.summary.time))||d.markets.some(m=>typeof m.id!=='string'||typeof m.name!=='string'))throw Error('Invalid activity summary');
+ const ids=new Set();
+ for(const e of d.events){if(typeof e.id!=='string'||ids.has(e.id)||!Number.isFinite(Date.parse(e.time))||!['message','correction','research','order','trade','closed','wait','strategy'].includes(e.kind)||typeof e.title!=='string'||typeof e.detail!=='string'||typeof e.agent!=='string'||!Array.isArray(e.marketIds)||(e.sources!==undefined&&!Array.isArray(e.sources)))throw Error('Invalid activity event');ids.add(e.id)}
+ return d
+}
+async function readActivity(url){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
+ try{const r=await fetch(url,{cache:'no-store',credentials:'omit',signal:controller.signal});if(!r.ok)throw Error('Activity unavailable');return validateActivity(await r.json())}finally{clearTimeout(timeout)}
+}
+function acceptActivity(next){
+  const known=data?.teams.find(t=>t.runId===next.runId);
+  if(!known)throw Error('Unknown activity run');
+  if(next.events.some(e=>Date.parse(e.time)<Date.parse(known.startedAt)||Date.parse(e.time)>Date.parse(known.endsAt)))throw Error('Activity outside run');
+  const saved=activityCache.get(next.runId);
+  if(!saved||Date.parse(next.updatedAt)>=Date.parse(saved.updatedAt))activityCache.set(next.runId,next);
+}
+async function loadActivity(){
+ if(activityFetching)return;activityFetching=true;
+ try{
+  // The saved copy is a fallback. It must never replace a newer live record.
+  try{acceptActivity(await readActivity('./activity-data.json'));renderActivity()}catch{}
+  acceptActivity(await readActivity(ACTIVITY_URL));
+  activityFailed=false;
+ }catch{activityFailed=true}finally{activityFetching=false;renderActivity()}
+}
+function resetActivity(){activityRun=team?.runId??team?.id;activityMode='highlights';activityLimit=12;activitySignature='';openedActivity.clear();$('#feedAgent').innerHTML='<option value="all">All agents</option>';$('#feedMarket').innerHTML='<option value="all">All markets</option>'}
+function renderActivity(){
+ if(!team)return;
+ if(activityRun!==(team.runId??team.id))resetActivity();
+ const a=activityCache.get(team.runId),list=$('#feedList'),summary=$('#feedOverview');
+ $$('[data-feed-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.feedMode===activityMode));
+ if(!a){summary.hidden=true;list.innerHTML='<li class="feed-empty">'+(team.status==='completed'?'No activity feed has been published for this archived run.':'Activity will appear here when records are available.')+'</li>';set('#feedStatus',activityFailed?'Activity refresh unavailable. Financial data updates separately.':'');set('#feedCount','');$('#feedMore').hidden=true;return}
+ const stale=Date.now()-Date.parse(a.updatedAt)>10*60000;
+ set('#feedStatus',(activityFailed?'Refresh unavailable · showing saved activity. ':stale?'Saved activity · ':'Activity as of ')+dt(a.updatedAt,true)+' UTC. Agent statements may be mistaken.');
+ const signature=JSON.stringify([a.updatedAt,a.summary,a.events.length,activityMode,$('#feedAgent').value,$('#feedMarket').value,activityLimit]);
+ if(activitySignature===signature)return;activitySignature=signature;
+ const plan=a.events.find(e=>e.id===a.summary?.planId);
+ summary.hidden=false;summary.innerHTML=`<div class="feed-kicker"><strong>Team update</strong><span>${esc(dt(a.summary.time,true))} UTC</span></div><h3>Current strategy</h3><p>${esc(a.summary.strategy??a.summary.text)}</p><p class="feed-current">${esc(a.summary.text)}</p>${plan?`<div class="feed-plan"><div class="feed-kicker"><strong>Latest stated plan · ${esc(plan.agent)}</strong><span>${esc(dt(plan.time))} UTC</span></div><blockquote>${esc(plan.detail.slice(0,170))}${plan.detail.length>170?'…':''}</blockquote><button data-activity-open="${esc(plan.id)}">Read the message</button></div>`:''}`;
+ const currentAgent=$('#feedAgent').value,currentMarket=$('#feedMarket').value;
+ const agents=[...new Set(a.events.map(e=>e.agent))].sort();
+ $('#feedAgent').innerHTML='<option value="all">All agents</option>'+agents.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');$('#feedAgent').value=agents.includes(currentAgent)?currentAgent:'all';
+ $('#feedMarket').innerHTML='<option value="all">All markets</option>'+a.markets.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');$('#feedMarket').value=a.markets.some(m=>m.id===currentMarket)?currentMarket:'all';
+ const rows=a.events.filter(e=>(activityMode==='all'||e.highlight)&&($('#feedAgent').value==='all'||e.agent===$('#feedAgent').value)&&($('#feedMarket').value==='all'||e.marketIds.includes($('#feedMarket').value))).sort((x,y)=>Date.parse(y.time)-Date.parse(x.time));
+ const shown=rows.slice(0,activityLimit);
+ set('#feedCount',`${shown.length} of ${rows.length} ${activityMode==='highlights'?'highlights':'recorded events'} · newest first`);
+ list.innerHTML=shown.length?shown.map(e=>{
+  const message=['message','correction'].includes(e.kind),tag=message?'blockquote':'div',urls=(e.sources??[]).map(safeActivityURL).filter(Boolean);
+  return `<li class="feed-item" data-event-id="${esc(e.id)}"><details ${openedActivity.has(e.id)?'open':''}><summary><time class="feed-time" datetime="${esc(e.time)}">${esc(dt(e.time))}<small>UTC</small></time><div><div class="feed-meta"><span class="feed-agent">${esc(e.agent)}</span><span>${esc(e.status)}</span></div><h3>${esc(e.title)}</h3>${e.marketLabel?`<p class="feed-market-label">${esc(e.marketLabel)}</p>`:''}</div><span class="feed-plus" aria-hidden="true">+</span></summary><div class="feed-detail"><${tag} class="feed-record">${esc(e.detail)}</${tag}>${e.truncated?'<p class="feed-evidence">Excerpt: the full message was not available when this snapshot was collected.</p>':''}<p class="feed-evidence">${esc(e.evidence)}${message?' · Agent’s stated rationale; not independently verified.':''}</p>${urls.length?'<p class="feed-evidence">Source links mentioned in the record</p>'+urls.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(new URL(u).hostname)}</a>`).join(''):''}${e.tradeId&&team.trades.some(t=>t.id===e.tradeId)?`<button data-feed-trade="${esc(e.tradeId)}">View trade</button>`:e.marketIds.filter(id=>team.positions.some(p=>p.marketId===id)||team.closedPositions.some(p=>p.marketId===id)).map(id=>`<button data-feed-market="${esc(id)}">View position</button>`).join('')}</div></details></li>`
+ }).join(''):'<li class="feed-empty">No activity matches these filters.</li>';
+ $('#feedMore').hidden=shown.length>=rows.length;
+}
+function openActivity(id){
+ const a=activityCache.get(team?.runId);if(!a)return;
+ activityMode='all';$('#feedAgent').value='all';$('#feedMarket').value='all';
+ const sorted=[...a.events].sort((x,y)=>Date.parse(y.time)-Date.parse(x.time));activityLimit=Math.max(12,sorted.findIndex(e=>e.id===id)+1);openedActivity.add(id);renderActivity();
+ const node=[...$('#feedList').children].find(x=>x.dataset.eventId===id);node?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});node?.querySelector('summary').focus({preventScroll:true})
+}
+$$('[data-feed-mode]').forEach(b=>b.addEventListener('click',()=>{activityMode=b.dataset.feedMode;activityLimit=12;renderActivity()}));
+for(const id of ['#feedAgent','#feedMarket'])$(id).addEventListener('change',()=>{activityLimit=12;renderActivity()});
+$('#feedMore').addEventListener('click',()=>{activityLimit+=12;renderActivity()});
+$('#teamActivity').addEventListener('click',e=>{const b=e.target.closest('[data-activity-open],[data-feed-trade],[data-feed-market]');if(!b)return;if(b.dataset.activityOpen)openActivity(b.dataset.activityOpen);if(b.dataset.feedTrade)openTrade(b.dataset.feedTrade);if(b.dataset.feedMarket)openMarket(b.dataset.feedMarket)});
+$('#feedList').addEventListener('toggle',e=>{if(e.target.tagName!=='DETAILS')return;const id=e.target.closest('[data-event-id]')?.dataset.eventId;if(e.target.open)openedActivity.add(id);else openedActivity.delete(id)},true);
+
+load().then(loadActivity);setInterval(()=>{if(!document.hidden){load();loadActivity()}},60000);setInterval(()=>{updateStamp();renderRun()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();loadActivity()}});
 </script>
 </body>
 </html>
