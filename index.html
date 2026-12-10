@@ -401,13 +401,14 @@ a.mono[href]:hover { color: var(--accent); border-bottom-color: var(--accent); }
     if (!list || !window.fetch) return;
     var look = [[-.7, .2], [.6, -.3], [0, .7], [.7, .3], [-.5, -.5], [.2, -.7], [-.2, .6]];
     fetch('public-data.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      var models = d && d.teams && d.teams[0] && d.teams[0].models;
+      var team = d && d.teams && (d.teams.find(function (t) { return t.id === d.defaultRunId; }) || d.teams[0]);
+      var models = team && team.models;
       if (!models || !models.length) return;
       models.forEach(function (name, i) {
         var l = look[i % look.length], ex = l[0] * 1.2, ey = -1.2 + l[1] * 1.1, chip = document.createElement('span');
-        chip.innerHTML = '<svg viewBox="-9 -9 18 18" aria-hidden="true"><rect x="-8.5" y="-8.5" width="17" height="17" rx="4" fill="' + (i < 5 ? 'var(--m' + (i + 1) + ')' : 'currentColor') + '"/><circle cx="-3.4" cy="-1.2" r="2.5" fill="var(--bg)"/><circle cx="3.4" cy="-1.2" r="2.5" fill="var(--bg)"/>' +
+        chip.innerHTML = '<svg viewBox="-9 -9 18 18" aria-hidden="true"><rect x="-8.5" y="-8.5" width="17" height="17" rx="4" fill="' + (models.length === 1 && name === 'DeepSeek' ? 'var(--m2)' : i < 5 ? 'var(--m' + (i + 1) + ')' : 'currentColor') + '"/><circle cx="-3.4" cy="-1.2" r="2.5" fill="var(--bg)"/><circle cx="3.4" cy="-1.2" r="2.5" fill="var(--bg)"/>' +
           '<circle cx="' + (-3.4 + ex).toFixed(2) + '" cy="' + ey.toFixed(2) + '" r="1.15" fill="currentColor"/><circle cx="' + (3.4 + ex).toFixed(2) + '" cy="' + ey.toFixed(2) + '" r="1.15" fill="currentColor"/></svg>';
-        chip.appendChild(document.createTextNode(String(name))); list.appendChild(chip);
+        chip.appendChild(document.createTextNode(String(name) + (models.length === 1 && team.agentCount > 1 ? ' × ' + team.agentCount : ''))); list.appendChild(chip);
       });
       list.hidden = false;
     }).catch(function () { /* the entry simply stays as text */ });
