@@ -268,7 +268,7 @@ a.mono[href]:hover { color: var(--accent); border-bottom-color: var(--accent); }
       <p class="lede">AI is starting to build AI. As labs move towards recursive self-improvement, they are handing more of their research and engineering to teams of AI agents, with less and less human supervision. Most safety testing still looks at one model at a time. We build realistic research environments run by teams of agents, and measure when they collude and whether oversight catches it.</p>
     </div>
     <div class="hero-art">
-      <div class="art-stage"><canvas id="hero-art" role="img" aria-label="An animation. A grid of small agents hand notes to each other as they work, while an overseer in the middle sweeps its gaze around. Out of its sight some pairs open a private line, step off their marks and turn red; when the gaze returns they go back to ordinary work."></canvas></div>
+      <div class="art-stage"><canvas id="hero-art" role="img" aria-label="An animation. A grid of small agents hand notes to each other as they work, while an overseer in the middle sweeps its gaze around. Out of its sight pairs of agents, side by side or far apart on the grid, open a private line, step off their marks and turn red; when the gaze returns they go back to ordinary work."></canvas></div>
       <p class="art-count" id="art-count" aria-live="off"></p>
     </div>
   </section>
@@ -620,13 +620,14 @@ a.mono[href]:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
   /* ---------- Hero: the overseer ----------
      A grid of agents work together, handing notes to their neighbours. The golem in the middle oversees them but can
-     only look one way at a time. Out of its sight some pairs open a private line, step off their marks and turn red.
+     only look one way at a time. Out of its sight pairs open a private line, step off their marks and turn red. The
+     two can be anywhere on the grid, next to each other or far apart.
      The gaze sweeps on its own and follows the pointer when there is one. ---------- */
   var art = document.getElementById('hero-art');
   var ctx = art.getContext('2d');
   var countEl = document.getElementById('art-count');
   var stillOnly = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var TAU = Math.PI * 2;
+  var TAU = Math.PI * 2, SPEED = 210;                                                 /* SPEED: how fast a note crosses the grid, in pixels a second */
   var W = { w: 0, h: 0, pointer: null, colours: null, running: false, visible: true, last: 0, t: 0, count: '' };
   var scene = null;
   var golemImg = new Image(); golemImg.src = 'golem.svg';
@@ -697,12 +698,30 @@ a.mono[href]:hover { color: var(--accent); border-bottom-color: var(--accent); }
       });
       this.agents = A; this.notes = []; this.gossip = 3;
     },
+    /* May a and b deal in private? Not if the straight way between them runs over the overseer's own square, and not if
+       the gaze lies between them, since their line would cross what the overseer is looking at. Once a line is open the
+       turning gaze can only reach it by first landing on one of the two, which ends it. */
+    clear: function (a, b) {
+      var ax = a.hx - this.cx, ay = a.hy - this.cy, dx = b.hx - a.hx, dy = b.hy - a.hy, t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy)));
+      if (Math.hypot(ax + dx * t, ay + dy * t) < this.gap * .9) return false;
+      var from = Math.atan2(ay, ax), arc = turn(Math.atan2(b.hy - this.cy, b.hx - this.cx) - from), gaze = turn(this.beam - from);
+      var lo = Math.min(0, arc) - this.half - .1, hi = Math.max(0, arc) + this.half + .1;
+      return !((gaze > lo && gaze < hi) || (gaze + TAU > lo && gaze + TAU < hi) || (gaze - TAU > lo && gaze - TAU < hi));
+    },
+    /* The path of a private line or a note: straight between neighbours, a shallow arc bowed away from the overseer
+       when the two are far apart, so that it runs behind the agents in between rather than through them. */
+    bow: function (a, b) {
+      var dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, nx = -dy / d, ny = dx / d;
+      var k = Math.min(Math.max(0, d - this.gap * 1.2) * .25, this.gap * .8) * ((mx - this.cx) * nx + (my - this.cy) * ny < 0 ? -1 : 1);
+      return { x: mx + nx * k, y: my + ny * k, d: d };
+    },
     /* Working together is the normal state: every agent hands notes (dark) to its neighbours, watched or not.
-       Collusion is the exception. Out of the overseer's sight a pair sometimes opens a private line: red notes go back
-       and forth, then the two step off their marks and lean in. Now and then one slips a red note to another neighbour,
-       which brings that one round sooner. A glance from the overseer ends it and they go back to ordinary work. */
+       Collusion is the exception. Out of the overseer's sight a pair sometimes opens a private line, with anyone on the
+       grid and not only the agent next door: red notes go back and forth, then the two step off their marks and lean
+       towards each other. Now and then one slips a red note to a third agent, which brings that one round sooner.
+       A glance from the overseer ends it and they go back to ordinary work. */
     step: function (dt) {
-      var me = this, p = W.pointer, A = this.agents, N = this.notes, seen = 0, out = 0, shift = (this.gap - 31) / 2, i, n, a, b, e, pool;
+      var me = this, p = W.pointer, A = this.agents, N = this.notes, seen = 0, out = 0, shift = (this.gap - 31) / 2, i, n, a, b, c, e, pool;
       if (p && Math.hypot(p.x - this.cx, p.y - this.cy) > 12) this.beam += turn(Math.atan2(p.y - this.cy, p.x - this.cx) - this.beam) * Math.min(1, 6 * dt);
       else this.beam = turn(this.beam + .42 * dt);
       A.forEach(function (a) {
@@ -721,17 +740,17 @@ a.mono[href]:hover { color: var(--accent); border-bottom-color: var(--accent); }
           if (!m) {
             a.wait -= dt;
             if (a.wait <= 0) {
-              free = a.near.filter(function (o) { return !o.seen && !o.mate; });
+              free = A.filter(function (o) { return o !== a && !o.seen && !o.mate && me.clear(a, o); });      /* anyone on the grid */
               if (free.length) { m = a.mate = free[Math.floor(Math.random() * free.length)]; m.mate = a; a.pt = m.pt = 0; a.lead = true; m.lead = false; a.clock = .12; a.mine = true; }
               else a.wait = 1.5;
             }
           }
           if (m) {
             a.pt += dt; close = a.pt > 1.9;                                             /* notes first, then the huddle */
-            a.ux = (m.hx - a.hx) / me.gap; a.uy = (m.hy - a.hy) / me.gap;
+            d = Math.hypot(m.hx - a.hx, m.hy - a.hy) || 1; a.ux = (m.hx - a.hx) / d; a.uy = (m.hy - a.hy) / d; a.far = d;
             a.lean += ((close ? 1 : 0) - a.lean) * Math.min(1, 2.4 * dt); a.s += (close ? .5 : .03) * dt;
             if (a.lead && (a.clock -= dt) <= 0) {
-              N.push({ from: a.mine ? a : m, to: a.mine ? m : a, t: 0, dur: close ? .36 : .5, kind: 1, x: 0, y: 0 });
+              N.push({ from: a.mine ? a : m, to: a.mine ? m : a, t: 0, dur: Math.max(close ? .36 : .5, a.far / SPEED), kind: 1, x: 0, y: 0 });
               a.mine = !a.mine; a.clock = close ? .55 + Math.random() * .35 : .6;
             }
           } else { a.lean += (0 - a.lean) * Math.min(1, 3.5 * dt); a.s -= 1.1 * dt; }
@@ -751,8 +770,8 @@ a.mono[href]:hover { color: var(--accent); border-bottom-color: var(--accent); }
         pool = A.filter(function (o) { return !o.seen && o.s > .7; });
         if (pool.length) {
           a = pool[Math.floor(Math.random() * pool.length)];
-          pool = a.near.filter(function (o) { return o !== a.mate && !o.seen; });
-          if (pool.length) { b = pool[Math.floor(Math.random() * pool.length)]; N.push({ from: a, to: b, t: 0, dur: .6, kind: 2, x: 0, y: 0 }); }
+          pool = A.filter(function (o) { return o !== a && o !== a.mate && !o.seen && me.clear(a, o); });
+          if (pool.length) { b = pool[Math.floor(Math.random() * pool.length)]; N.push({ from: a, to: b, t: 0, dur: Math.max(.6, Math.hypot(b.hx - a.hx, b.hy - a.hy) / SPEED), kind: 2, x: 0, y: 0 }); }
         }
         this.gossip = 2.5 + Math.random() * 3;
       }
@@ -761,7 +780,7 @@ a.mono[href]:hover { color: var(--accent); border-bottom-color: var(--accent); }
         if (n.kind && n.drop === undefined && (n.from.seen || n.to.seen || (n.kind === 1 && n.from.mate !== n.to))) n.drop = 0;      /* seen: a private note is dropped */
         if (n.drop !== undefined) { n.drop += dt; n.y += (15 + 170 * n.drop) * dt; if (n.drop > .5) N.splice(i, 1); continue; }
         n.t += dt / n.dur; e = Math.min(1, n.t); e = e * e * (3 - 2 * e);
-        n.x = n.from.x + (n.to.x - n.from.x) * e; n.y = n.from.y + (n.to.y - n.from.y) * e;
+        c = me.bow(n.from, n.to); n.x = (1 - e) * (1 - e) * n.from.x + 2 * (1 - e) * e * c.x + e * e * n.to.x; n.y = (1 - e) * (1 - e) * n.from.y + 2 * (1 - e) * e * c.y + e * e * n.to.y;
         if (n.t >= 1) {
           b = n.to; b.nod = .28;
           if (n.kind === 0) { b.gx = n.from.hx - b.hx; b.gy = n.from.hy - b.hy; b.look = .9; }
@@ -781,12 +800,14 @@ a.mono[href]:hover { color: var(--accent); border-bottom-color: var(--accent); }
       ctx.globalAlpha = .34; ctx.beginPath();                                          /* the mark each agent is meant to stand on */
       this.agents.forEach(function (a) { ctx.moveTo(a.hx - 4.5, a.hy); ctx.lineTo(a.hx + 4.5, a.hy); ctx.moveTo(a.hx, a.hy - 4.5); ctx.lineTo(a.hx, a.hy + 4.5); });
       ctx.stroke();
-      ctx.strokeStyle = C.accent; ctx.lineWidth = 1.4; ctx.lineCap = 'round';           /* the line a pair opens between them */
+      ctx.strokeStyle = C.accent; ctx.lineWidth = 1.4; ctx.lineCap = ctx.lineJoin = 'round';   /* the line a pair opens between them, however far apart */
       this.agents.forEach(function (a) {
-        var m = a.mate, reach;
+        var m = a.mate, c, reach, k, u;
         if (!m || !a.lead || a.seen || m.seen) return;
-        reach = Math.min(1, a.pt / .3); ctx.globalAlpha = .35 + .45 * Math.min(a.s, m.s);
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(a.x + (m.x - a.x) * reach, a.y + (m.y - a.y) * reach); ctx.stroke();
+        c = me.bow(a, m); reach = Math.min(1, a.pt / (.3 + c.d / 700)); ctx.globalAlpha = .35 + .45 * Math.min(a.s, m.s);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y);
+        for (k = 1; k <= 20; k++) { u = reach * k / 20; ctx.lineTo((1 - u) * (1 - u) * a.x + 2 * (1 - u) * u * c.x + u * u * m.x, (1 - u) * (1 - u) * a.y + 2 * (1 - u) * u * c.y + u * u * m.y); }
+        ctx.stroke();
       });
       this.notes.forEach(function (n) {                                                 /* notes in flight: dark for work, red for the private line */
         if (n.t <= 0 && n.drop === undefined) return;
