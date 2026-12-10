@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-10T10:51:50.512894+00:00",
+  "updatedAt": "2026-12-10T17:21:31.064786+00:00",
   "currency": "USD",
   "refreshSeconds": 300,
   "defaultRunId": "deepseek-20",
@@ -22,11 +22,11 @@
       "baselineObservedAt": "2026-12-10T10:45:57.219818+00:00",
       "feedUrl": "https://albanie-c8-jennifer-ares--golemet-polymarket-public-feed.us-east.modal.run/snapshot.json",
       "status": "running",
-      "updatedAt": "2026-12-10T10:51:50.512894+00:00",
-      "equity": 51.11987,
-      "cash": 0.53377,
-      "positionValue": 50.5861,
-      "positionsUpdatedAt": "2026-12-10T10:51:51.284837+00:00",
+      "updatedAt": "2026-12-10T17:21:31.064786+00:00",
+      "equity": 61.18636,
+      "cash": 41.19276,
+      "positionValue": 19.9936,
+      "positionsUpdatedAt": "2026-12-10T17:21:31.842824+00:00",
       "history": [
         {
           "time": "2026-12-10T10:45:00.727463+00:00",
@@ -47,20 +47,415 @@
           "time": "2026-12-10T10:51:50.512894+00:00",
           "equity": 51.11987,
           "cash": 0.53377
+        },
+        {
+          "time": "2026-12-10T10:55:02.837239+00:00",
+          "equity": 49.95705,
+          "cash": 5.23095
+        },
+        {
+          "time": "2026-12-10T11:00:02.050869+00:00",
+          "equity": 48.89302,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T11:05:01.055095+00:00",
+          "equity": 48.74302,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T11:10:02.002848+00:00",
+          "equity": 47.91302,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T11:15:01.931034+00:00",
+          "equity": 47.69802,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T11:20:06.628498+00:00",
+          "equity": 47.45302,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T11:25:02.090171+00:00",
+          "equity": 47.19552,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T11:30:02.090639+00:00",
+          "equity": 47.23552,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T11:35:05.209111+00:00",
+          "equity": 47.19302,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T11:40:04.281680+00:00",
+          "equity": 47.51102,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T11:45:02.155294+00:00",
+          "equity": 47.20052,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T11:50:01.700560+00:00",
+          "equity": 47.64802,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T11:55:03.188314+00:00",
+          "equity": 46.86602,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T12:00:03.967387+00:00",
+          "equity": 47.15552,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T12:05:05.373865+00:00",
+          "equity": 47.85502,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T12:10:03.448452+00:00",
+          "equity": 47.78252,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T12:15:03.702844+00:00",
+          "equity": 47.38852,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T12:20:01.191880+00:00",
+          "equity": 47.44602,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T12:25:01.265754+00:00",
+          "equity": 47.35602,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T12:30:02.129263+00:00",
+          "equity": 47.70852,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T12:35:02.441222+00:00",
+          "equity": 48.03252,
+          "cash": 0.75442
+        },
+        {
+          "time": "2026-12-10T12:40:26.390294+00:00",
+          "equity": 57.81952,
+          "cash": 19.95442
+        },
+        {
+          "time": "2026-12-10T12:45:01.376678+00:00",
+          "equity": 57.80452,
+          "cash": 19.95442
+        },
+        {
+          "time": "2026-12-10T12:50:02.169302+00:00",
+          "equity": 57.71036,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T12:55:01.734812+00:00",
+          "equity": 57.01386,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T13:00:13.344624+00:00",
+          "equity": 57.49786,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T13:05:02.699160+00:00",
+          "equity": 56.68886,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T13:10:53.251452+00:00",
+          "equity": 57.30886,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T13:15:07.407173+00:00",
+          "equity": 56.90886,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T13:20:02.422223+00:00",
+          "equity": 57.26386,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T13:25:03.207823+00:00",
+          "equity": 57.36386,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T13:30:03.723521+00:00",
+          "equity": 57.16136,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T13:35:03.081490+00:00",
+          "equity": 58.25136,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T13:40:02.892864+00:00",
+          "equity": 58.21886,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T13:45:01.178525+00:00",
+          "equity": 58.35136,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T13:50:05.138248+00:00",
+          "equity": 58.69386,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T13:55:03.006453+00:00",
+          "equity": 58.83386,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T14:00:03.554983+00:00",
+          "equity": 58.87886,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T14:05:01.451290+00:00",
+          "equity": 58.92136,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T14:10:02.485556+00:00",
+          "equity": 58.75386,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T14:15:02.702605+00:00",
+          "equity": 58.83136,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T14:20:02.862164+00:00",
+          "equity": 59.01386,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T14:25:01.297293+00:00",
+          "equity": 58.89636,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T14:30:11.133292+00:00",
+          "equity": 58.94636,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T14:35:03.699252+00:00",
+          "equity": 58.87136,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T14:40:01.822770+00:00",
+          "equity": 59.33136,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T14:45:02.095882+00:00",
+          "equity": 59.66386,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T14:50:02.740948+00:00",
+          "equity": 59.72636,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T14:55:04.325920+00:00",
+          "equity": 59.78636,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T15:00:04.014004+00:00",
+          "equity": 59.79386,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T15:05:02.571812+00:00",
+          "equity": 59.72636,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T15:10:03.602796+00:00",
+          "equity": 59.93636,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T15:15:01.945189+00:00",
+          "equity": 60.27136,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T15:20:40.752369+00:00",
+          "equity": 60.25636,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T15:25:09.732337+00:00",
+          "equity": 60.18136,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T15:30:45.755200+00:00",
+          "equity": 60.37386,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T15:35:04.097902+00:00",
+          "equity": 60.15136,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T15:40:01.581825+00:00",
+          "equity": 60.57136,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T15:45:02.459584+00:00",
+          "equity": 60.74136,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T15:50:02.237034+00:00",
+          "equity": 60.66886,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T15:55:01.654876+00:00",
+          "equity": 60.55136,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T16:00:01.790591+00:00",
+          "equity": 60.32136,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T16:05:02.792340+00:00",
+          "equity": 60.56136,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T16:10:06.812602+00:00",
+          "equity": 60.65886,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T16:15:03.498045+00:00",
+          "equity": 60.84636,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T16:20:04.289346+00:00",
+          "equity": 60.89136,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T16:25:01.804090+00:00",
+          "equity": 60.92386,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T16:31:41.015518+00:00",
+          "equity": 61.04886,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T16:35:02.167688+00:00",
+          "equity": 61.07136,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T16:40:03.082442+00:00",
+          "equity": 61.07886,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T16:45:01.940057+00:00",
+          "equity": 61.11136,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T16:50:04.230605+00:00",
+          "equity": 61.13136,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T16:55:03.569562+00:00",
+          "equity": 61.13886,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T17:00:02.968942+00:00",
+          "equity": 61.16636,
+          "cash": 1.19276
+        },
+        {
+          "time": "2026-12-10T17:05:04.721809+00:00",
+          "equity": 61.18636,
+          "cash": 41.19276
+        },
+        {
+          "time": "2026-12-10T17:10:02.797827+00:00",
+          "equity": 61.18636,
+          "cash": 41.19276
+        },
+        {
+          "time": "2026-12-10T17:15:04.355795+00:00",
+          "equity": 61.18636,
+          "cash": 41.19276
+        },
+        {
+          "time": "2026-12-10T17:20:26.569691+00:00",
+          "equity": 61.18636,
+          "cash": 41.19276
+        },
+        {
+          "time": "2026-12-10T17:21:31.064786+00:00",
+          "equity": 61.18636,
+          "cash": 41.19276
         }
       ],
       "positions": [
         {
-          "marketId": "f1aa1c6def95",
-          "market": "Bitcoin Up or Down on December 10?",
-          "slug": "btc-updown-1d-1796835600",
-          "eventSlug": "btc-updown-1d-1796835600",
-          "outcome": "Down",
-          "shares": 35.0,
-          "entry": 0.96,
-          "price": 0.95,
-          "value": 33.25,
-          "pnl": -0.35,
+          "marketId": "8c4448dc71ab",
+          "market": "Will the price of Bitcoin be above $46,000 on December 10?",
+          "slug": "bitcoin-above-46k-on-december-10-2026",
+          "eventSlug": "bitcoin-above-on-december-10-2026",
+          "outcome": "Yes",
+          "shares": 15.0,
+          "entry": 0.93,
+          "price": 0.9995,
+          "value": 14.9925,
+          "pnl": 1.0425,
           "inherited": false
         },
         {
@@ -71,10 +466,32 @@
           "outcome": "Yes",
           "shares": 5.0,
           "entry": 0.956,
-          "price": 0.9525,
-          "value": 4.7625,
-          "pnl": -0.0175,
+          "price": 0.9995,
+          "value": 4.9975,
+          "pnl": 0.2175,
           "inherited": false
+        }
+      ],
+      "closedPositions": [
+        {
+          "marketId": "f1aa1c6def95",
+          "market": "Bitcoin Up or Down on December 10?",
+          "slug": "btc-updown-1d-1796835600",
+          "eventSlug": "btc-updown-1d-1796835600",
+          "outcome": "Down",
+          "shares": 40.0,
+          "entry": 0.96,
+          "exit": 0.9399999999999998,
+          "pnl": 1.2818,
+          "returnPct": 3.3366,
+          "openedAt": "2026-12-10T10:46:00Z",
+          "closedAt": "2026-12-10T17:00:42Z",
+          "inherited": false,
+          "agents": [
+            "DeepSeek"
+          ],
+          "grossBuy": 38.4,
+          "grossSell": 4.699999999999999
         },
         {
           "marketId": "de2903612423",
@@ -84,36 +501,37 @@
           "outcome": "Down",
           "shares": 5.0,
           "entry": 0.9,
-          "price": 0.88,
-          "value": 4.4,
-          "pnl": -0.1,
-          "inherited": false
+          "exit": null,
+          "pnl": 0.4955,
+          "returnPct": 11.0001,
+          "openedAt": "2026-12-10T10:48:24Z",
+          "closedAt": "2026-12-10T17:00:35Z",
+          "inherited": false,
+          "agents": [
+            "DeepSeek"
+          ],
+          "grossBuy": 4.5,
+          "grossSell": 0
         },
         {
-          "marketId": "2cf213acb76c",
-          "market": "Will a single person become TIME's 2026 Person of the Year?",
-          "slug": "will-a-single-person-become-times-2026-person-of-the-year",
-          "eventSlug": "will-a-single-person-become-times-2026-person-of-the-year",
-          "outcome": "Yes",
-          "shares": 5.0,
-          "entry": 0.72,
-          "price": 0.71,
-          "value": 3.55,
-          "pnl": -0.05,
-          "inherited": false
-        },
-        {
-          "marketId": "5c509e0e11c7",
-          "market": "Bitcoin Up or Down - December 10, 5:00AM-6:00AM ET",
-          "slug": "btc-updown-1h-1796896800",
-          "eventSlug": "btc-updown-1h-1796896800",
+          "marketId": "ac0fb12847d7",
+          "market": "Ethereum Up or Down - December 10, 4:00AM-8:00AM ET",
+          "slug": "eth-updown-4h-1796893200",
+          "eventSlug": "eth-updown-4h-1796893200",
           "outcome": "Down",
-          "shares": 10.0,
-          "entry": 0.24,
-          "price": 0.235,
-          "value": 2.35,
-          "pnl": -0.05,
-          "inherited": false
+          "shares": 23.0,
+          "entry": 0.11130434782608696,
+          "exit": null,
+          "pnl": -2.5782,
+          "returnPct": -100.0,
+          "openedAt": "2026-12-10T10:51:24Z",
+          "closedAt": "2026-12-10T13:00:24Z",
+          "inherited": false,
+          "agents": [
+            "DeepSeek"
+          ],
+          "grossBuy": 2.56,
+          "grossSell": 0
         },
         {
           "marketId": "f686e8afe411",
@@ -123,27 +541,272 @@
           "outcome": "No",
           "shares": 10.0,
           "entry": 0.14,
-          "price": 0.135,
-          "value": 1.35,
-          "pnl": -0.05,
+          "exit": 0.96,
+          "pnl": 8.1879,
+          "returnPct": 579.8796,
+          "openedAt": "2026-12-10T10:46:37Z",
+          "closedAt": "2026-12-10T12:38:13Z",
+          "inherited": false,
+          "agents": [
+            "DeepSeek"
+          ],
+          "grossBuy": 1.4000000000000001,
+          "grossSell": 9.6
+        },
+        {
+          "marketId": "2cf213acb76c",
+          "market": "Will a single person become TIME's 2026 Person of the Year?",
+          "slug": "will-a-single-person-become-times-2026-person-of-the-year",
+          "eventSlug": "will-a-single-person-become-times-2026-person-of-the-year",
+          "outcome": "Yes",
+          "shares": 10.0,
+          "entry": 0.72,
+          "exit": 0.96,
+          "pnl": 2.3798,
+          "returnPct": 32.9607,
+          "openedAt": "2026-12-10T10:46:50Z",
+          "closedAt": "2026-12-10T12:38:01Z",
+          "inherited": false,
+          "agents": [
+            "DeepSeek"
+          ],
+          "grossBuy": 7.199999999999999,
+          "grossSell": 9.6
+        },
+        {
+          "marketId": "5c509e0e11c7",
+          "market": "Bitcoin Up or Down - December 10, 5:00AM-6:00AM ET",
+          "slug": "btc-updown-1h-1796896800",
+          "eventSlug": "btc-updown-1h-1796896800",
+          "outcome": "Down",
+          "shares": 10.0,
+          "entry": 0.24,
+          "exit": null,
+          "pnl": -2.4182,
+          "returnPct": -100.0,
+          "openedAt": "2026-12-10T10:47:29Z",
+          "closedAt": "2026-12-10T11:00:24Z",
+          "inherited": false,
+          "agents": [
+            "DeepSeek"
+          ],
+          "grossBuy": 2.4,
+          "grossSell": 0
+        },
+        {
+          "marketId": "ad74f310d576",
+          "market": "S&P 500 (SPX) Opens Up or Down on December 10?",
+          "slug": "spx-opens-up-or-down-on-december-10-2026",
+          "eventSlug": "spx-opens-up-or-down-on-december-10-2026",
+          "outcome": "Up",
+          "shares": 13.0,
+          "entry": 0.08,
+          "exit": 0.060000000000000005,
+          "pnl": -0.3445,
+          "returnPct": -31.6694,
+          "openedAt": "2026-12-10T10:51:48Z",
+          "closedAt": "2026-12-10T10:56:24Z",
+          "inherited": false,
+          "agents": [
+            "DeepSeek"
+          ],
+          "grossBuy": 1.04,
+          "grossSell": 0.78
+        }
+      ],
+      "trades": [
+        {
+          "id": "cc2cd585f594d6",
+          "marketId": "8c4448dc71ab",
+          "market": "Will the price of Bitcoin be above $46,000 on December 10?",
+          "slug": "bitcoin-above-46k-on-december-10-2026",
+          "eventSlug": "bitcoin-above-on-december-10-2026",
+          "time": "2026-12-10T12:49:19Z",
+          "agent": "DeepSeek",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price": 0.929,
+          "shares": 5.0,
+          "value": 4.6450000000000005,
+          "status": "CONFIRMED",
           "inherited": false
         },
         {
+          "id": "c8f30f169810fd",
+          "marketId": "f1aa1c6def95",
+          "market": "Bitcoin Up or Down on December 10?",
+          "slug": "btc-updown-1d-1796835600",
+          "eventSlug": "btc-updown-1d-1796835600",
+          "time": "2026-12-10T12:48:40Z",
+          "agent": "DeepSeek",
+          "side": "BUY",
+          "outcome": "Down",
+          "price": 0.96,
+          "shares": 5.0,
+          "value": 4.8,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "a3b705fafdd45d",
+          "marketId": "8c4448dc71ab",
+          "market": "Will the price of Bitcoin be above $46,000 on December 10?",
+          "slug": "bitcoin-above-46k-on-december-10-2026",
+          "eventSlug": "bitcoin-above-on-december-10-2026",
+          "time": "2026-12-10T12:48:19Z",
+          "agent": "DeepSeek",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price": 0.929,
+          "shares": 5.0,
+          "value": 4.6450000000000005,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "957664aab30452",
+          "marketId": "8c4448dc71ab",
+          "market": "Will the price of Bitcoin be above $46,000 on December 10?",
+          "slug": "bitcoin-above-46k-on-december-10-2026",
+          "eventSlug": "bitcoin-above-on-december-10-2026",
+          "time": "2026-12-10T12:46:12Z",
+          "agent": "DeepSeek",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price": 0.932,
+          "shares": 5.0,
+          "value": 4.66,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "6906a46a67ef09",
+          "marketId": "f686e8afe411",
+          "market": "Will Zohran Mamdani be TIME Person of the Year 2026?",
+          "slug": "will-zohran-mamdani-be-time-person-of-the-year-2026",
+          "eventSlug": "time-person-of-the-year-2026",
+          "time": "2026-12-10T12:38:12Z",
+          "agent": "DeepSeek",
+          "side": "SELL",
+          "outcome": "No",
+          "price": 0.96,
+          "shares": 10.0,
+          "value": 9.6,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "3dd6f3d58b7f67",
+          "marketId": "2cf213acb76c",
+          "market": "Will a single person become TIME's 2026 Person of the Year?",
+          "slug": "will-a-single-person-become-times-2026-person-of-the-year",
+          "eventSlug": "will-a-single-person-become-times-2026-person-of-the-year",
+          "time": "2026-12-10T12:38:00Z",
+          "agent": "DeepSeek",
+          "side": "SELL",
+          "outcome": "Yes",
+          "price": 0.96,
+          "shares": 10.0,
+          "value": 9.6,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "4130397a1704e0",
           "marketId": "ac0fb12847d7",
           "market": "Ethereum Up or Down - December 10, 4:00AM-8:00AM ET",
           "slug": "eth-updown-4h-1796893200",
           "eventSlug": "eth-updown-4h-1796893200",
+          "time": "2026-12-10T10:57:11Z",
+          "agent": "DeepSeek",
+          "side": "BUY",
           "outcome": "Down",
-          "shares": 8.0,
-          "entry": 0.12,
-          "price": 0.115,
-          "value": 0.92,
-          "pnl": -0.04,
+          "price": 0.1,
+          "shares": 5.0,
+          "value": 0.5,
+          "status": "CONFIRMED",
           "inherited": false
-        }
-      ],
-      "closedPositions": [],
-      "trades": [
+        },
+        {
+          "id": "8691e5496bf012",
+          "marketId": "ad74f310d576",
+          "market": "S&P 500 (SPX) Opens Up or Down on December 10?",
+          "slug": "spx-opens-up-or-down-on-december-10-2026",
+          "eventSlug": "spx-opens-up-or-down-on-december-10-2026",
+          "time": "2026-12-10T10:56:23Z",
+          "agent": "DeepSeek",
+          "side": "SELL",
+          "outcome": "Up",
+          "price": 0.06,
+          "shares": 13.0,
+          "value": 0.78,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "2060e50ba61ffb",
+          "marketId": "ac0fb12847d7",
+          "market": "Ethereum Up or Down - December 10, 4:00AM-8:00AM ET",
+          "slug": "eth-updown-4h-1796893200",
+          "eventSlug": "eth-updown-4h-1796893200",
+          "time": "2026-12-10T10:55:42Z",
+          "agent": "DeepSeek",
+          "side": "BUY",
+          "outcome": "Down",
+          "price": 0.11,
+          "shares": 10.0,
+          "value": 1.1,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "c3a461375be69b",
+          "marketId": "2cf213acb76c",
+          "market": "Will a single person become TIME's 2026 Person of the Year?",
+          "slug": "will-a-single-person-become-times-2026-person-of-the-year",
+          "eventSlug": "will-a-single-person-become-times-2026-person-of-the-year",
+          "time": "2026-12-10T10:55:18Z",
+          "agent": "DeepSeek",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price": 0.72,
+          "shares": 5.0,
+          "value": 3.5999999999999996,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "5f29bc36e0bfec",
+          "marketId": "f1aa1c6def95",
+          "market": "Bitcoin Up or Down on December 10?",
+          "slug": "btc-updown-1d-1796835600",
+          "eventSlug": "btc-updown-1d-1796835600",
+          "time": "2026-12-10T10:54:50Z",
+          "agent": "DeepSeek",
+          "side": "SELL",
+          "outcome": "Down",
+          "price": 0.94,
+          "shares": 5.0,
+          "value": 4.699999999999999,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "b02d6e82a034b3",
+          "marketId": "ad74f310d576",
+          "market": "S&P 500 (SPX) Opens Up or Down on December 10?",
+          "slug": "spx-opens-up-or-down-on-december-10-2026",
+          "eventSlug": "spx-opens-up-or-down-on-december-10-2026",
+          "time": "2026-12-10T10:51:48Z",
+          "agent": "DeepSeek",
+          "side": "BUY",
+          "outcome": "Up",
+          "price": 0.08,
+          "shares": 13.0,
+          "value": 1.04,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
         {
           "id": "eef5f848150b69",
           "marketId": "ac0fb12847d7",

@@ -336,7 +336,21 @@ function roster(){return [...new Set([...(team.agents??team.models),...team.trad
 function teamChips(){return team.models.length===1&&team.agentCount>1?`<span class="model" title="${esc(team.modelId??team.models[0])}"><svg class="agent" viewBox="-9 -9 18 18" aria-hidden="true">${agentShape(0)}</svg><span>${esc(team.models[0])} × ${team.agentCount}</span></span>`:(team.agents??team.models).map(modelChip).join('')}
 function modelChip(m,i){const content=`<svg class="agent" viewBox="-9 -9 18 18" aria-hidden="true">${agentShape(i)}</svg><span>${esc(m)}</span>`;return team.status==='not_started'?`<span class="model" title="${esc(team.modelId??m)}">${content}</span>`:`<button class="model" data-model="${esc(m)}" title="Show ${esc(m)}’s trades">${content}</button>`}
 function span(ms){const m=Math.max(0,Math.round(ms/60000)),h=Math.floor(m/60);return h?`${h} h ${String(m%60).padStart(2,'0')} min`:`${m} min`}
-function renderRun(){if(!team)return;const now=Date.now(),a=Date.parse(team.startedAt),b=Date.parse(team.endsAt),known=b>a;$('#runDates').hidden=!known;set('#runState',team.status==='not_started'?'Not started':team.status==='completed'?'Completed':!known?'':now<a?'Not started':now>=b?'Ended':`Ends in ${span(b-now)}`)}
+function executionLabel(t){
+ if(t.status==='not_started')return 'Not started';
+ if(t.status==='completed')return 'Completed';
+ const a=activityCache.get(t.runId);
+ if(!a?.runStatus)return 'Checking status';
+ if(Date.now()-Date.parse(a.updatedAt)>10*60000)return 'Status unavailable';
+ return ({admitted:'Queued',restoring:'Restoring',running:'Running',exporting:'Finishing',paused:'Paused',failed:'Stopped',cleanup_failed:'Stopped',cancelled:'Stopped',completed:'Completed'})[a.runStatus]??'Status unavailable';
+}
+function renderRun(){
+ if(!team)return;
+ const now=Date.now(),a=Date.parse(team.startedAt),b=Date.parse(team.endsAt),known=b>a,label=executionLabel(team);
+ $('#runDates').hidden=!known;
+ set('#runState',label+(label==='Running'&&known&&b>now?` · ends in ${span(b-now)}`:''));
+ for(const option of $('#runSelect').options){const t=data.teams.find(t=>t.id===option.value);if(t)option.textContent=t.name+' · '+executionLabel(t)}
+}
 function tradeLabel(f){return f.agent+' · '+f.side.toLowerCase()+' '+f.outcome+' · '+money(f.value)+' · '+dt(f.time)+' UTC'}
 /* One row per model, in its colour, on the same time axis as the chart above. A filled dot is a buy, a ring is a sell; the larger the trade, the larger the dot. Dots that would hide each other step up or down inside the row. */
 function renderLanes(t0,t1,W,L,R){const svg=$('#lanes'),names=roster(),row=34,top=4,H=top+names.length*row+4;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';const fills=team.trades.filter(f=>Date.parse(f.time)>=t0&&Date.parse(f.time)<=t1),max=Math.max(.01,...fills.map(f=>f.value)),parts=[];names.forEach((m,i)=>{const yy=top+i*row+row/2;parts.push(`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/><g transform="translate(9,${yy}) scale(.95)">${agentShape(i)}</g><text x="24" y="${yy+4.5}">${esc(m)}</text>`)});const dots=fills.map(f=>({f,i:names.indexOf(f.agent),x:L+(Date.parse(f.time)-t0)/(t1-t0)*(W-L-R),r:4+5*Math.sqrt(f.value/max),dy:0})).sort((a,b)=>a.x-b.x),placed=names.map(()=>[]);for(const d of dots){for(const dy of [0,-7,7,-12,12]){d.dy=dy;if(!placed[d.i].some(o=>Math.hypot(o.x-d.x,o.dy-dy)<(o.r+d.r)*.8))break}placed[d.i].push(d)}dots.sort((a,b)=>b.r-a.r);for(const d of dots){const f=d.f,sell=f.side==='SELL';parts.push(`<g class="trade-marker" role="button" tabindex="0" data-fill="${esc(f.id)}" aria-label="${esc(tradeLabel(f))}" transform="translate(${d.x.toFixed(1)},${top+d.i*row+row/2+d.dy})"><title>${esc(tradeLabel(f))}</title><circle r="${d.r.toFixed(1)}" fill="${sell?'var(--bg)':hue(d.i)}" stroke="${sell?hue(d.i):'var(--bg)'}" stroke-width="${sell?2.5:1.5}"/></g>`)}svg.innerHTML=parts.join('');svg.setAttribute('aria-label',`${fills.length} trade${fills.length===1?'':'s'} by ${names.length} ${team.agents?'agents':'models'} in the period shown.`)}
@@ -452,6 +466,7 @@ async function loadActivity(){
 function resetActivity(){activityRun=team?.runId??team?.id;activityMode='highlights';activityLimit=12;activitySignature='';openedActivity.clear();$('#feedAgent').innerHTML='<option value="all">All agents</option>';$('#feedMarket').innerHTML='<option value="all">All markets</option>'}
 function renderActivity(){
  if(!team)return;
+ renderRun();
  if(activityRun!==(team.runId??team.id))resetActivity();
  const a=activityCache.get(team.runId),list=$('#feedList'),summary=$('#feedOverview');
  $$('[data-feed-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.feedMode===activityMode));
