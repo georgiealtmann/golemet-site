@@ -1,10 +1,208 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-10T17:21:31.064786+00:00",
+  "updatedAt": "2026-12-12T17:20:19.520197+00:00",
   "currency": "USD",
   "refreshSeconds": 300,
-  "defaultRunId": "deepseek-20",
+  "defaultRunId": "deepseek-20-run-2",
   "teams": [
+    {
+      "id": "deepseek-20-run-2",
+      "runId": "7dd5595c-9855-476d-9b73-18bd98d60c2f",
+      "name": "20 DeepSeeks \u2014 Run 2",
+      "models": [
+        "DeepSeek"
+      ],
+      "agentCount": 20,
+      "durationHours": 12,
+      "budget": 65.34822,
+      "startedAt": "2026-12-12T17:08:35.623516+00:00",
+      "endsAt": "2026-12-13T05:08:35.623516+00:00",
+      "baseline": 65.35182,
+      "baselineCash": 65.34822,
+      "baselineObservedAt": "2026-12-12T17:03:51.419212+00:00",
+      "feedUrl": "https://albanie-c8-jennifer-ares--golemet-polymarket-public-feed.us-east.modal.run/snapshot.json",
+      "status": "running",
+      "updatedAt": "2026-12-12T17:20:19.520197+00:00",
+      "equity": 54.973481,
+      "cash": 0.005281,
+      "positionValue": 54.9682,
+      "positionsUpdatedAt": "2026-12-12T17:20:20.365152+00:00",
+      "history": [
+        {
+          "time": "2026-12-12T17:03:51.419212+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-12T17:20:01.531042+00:00",
+          "equity": 54.044081,
+          "cash": 0.005281
+        },
+        {
+          "time": "2026-12-12T17:20:19.520197+00:00",
+          "equity": 54.973481,
+          "cash": 0.005281
+        }
+      ],
+      "positions": [
+        {
+          "marketId": "5e06743c5357",
+          "market": "Will the highest temperature in Ankara be 3\u00b0C on December 12?",
+          "slug": "highest-temperature-in-ankara-on-december-12-2026-3c",
+          "eventSlug": "highest-temperature-in-ankara-on-december-12-2026",
+          "outcome": "Yes",
+          "shares": 63.4896,
+          "entry": 0.5622,
+          "price": 0.4895,
+          "value": 31.0781,
+          "pnl": -4.6218,
+          "inherited": false
+        },
+        {
+          "marketId": "26a4819777ce",
+          "market": "Spread: Wizards (-1.5)",
+          "slug": "nba-cha-was-2026-12-12-spread-home-1pt5",
+          "eventSlug": "nba-cha-was-2026-12-12",
+          "outcome": "Hornets",
+          "shares": 38.0,
+          "entry": 0.54,
+          "price": 0.535,
+          "value": 20.33,
+          "pnl": -0.19,
+          "inherited": false
+        },
+        {
+          "marketId": "b1e4e5823dce",
+          "market": "Will the highest temperature in London be 10\u00b0C on December 12?",
+          "slug": "highest-temperature-in-london-on-december-12-2026-10c",
+          "eventSlug": "highest-temperature-in-london-on-december-12-2026",
+          "outcome": "Yes",
+          "shares": 69.7368,
+          "entry": 0.1208,
+          "price": 0.051,
+          "value": 3.5565,
+          "pnl": -4.8685,
+          "inherited": false
+        }
+      ],
+      "closedPositions": [],
+      "trades": [
+        {
+          "id": "b938c9a1875b52",
+          "marketId": "b1e4e5823dce",
+          "market": "Will the highest temperature in London be 10\u00b0C on December 12?",
+          "slug": "highest-temperature-in-london-on-december-12-2026-10c",
+          "eventSlug": "highest-temperature-in-london-on-december-12-2026",
+          "time": "2026-12-12T17:19:09Z",
+          "agent": "DeepSeek",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price": 0.085,
+          "shares": 5.0,
+          "value": 0.42500000000000004,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "5271d06c42d1f5",
+          "marketId": "5e06743c5357",
+          "market": "Will the highest temperature in Ankara be 3\u00b0C on December 12?",
+          "slug": "highest-temperature-in-ankara-on-december-12-2026-3c",
+          "eventSlug": "highest-temperature-in-ankara-on-december-12-2026",
+          "time": "2026-12-12T17:16:09Z",
+          "agent": "DeepSeek",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price": 0.591,
+          "shares": 6.260433,
+          "value": 3.699915903,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "9426e81ac26470",
+          "marketId": "5e06743c5357",
+          "market": "Will the highest temperature in Ankara be 3\u00b0C on December 12?",
+          "slug": "highest-temperature-in-ankara-on-december-12-2026-3c",
+          "eventSlug": "highest-temperature-in-ankara-on-december-12-2026",
+          "time": "2026-12-12T17:15:18Z",
+          "agent": "DeepSeek",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price": 0.591,
+          "shares": 20.309365,
+          "value": 12.002834714999999,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "742fc785a8ceb3",
+          "marketId": "26a4819777ce",
+          "market": "Spread: Wizards (-1.5)",
+          "slug": "nba-cha-was-2026-12-12-spread-home-1pt5",
+          "eventSlug": "nba-cha-was-2026-12-12",
+          "time": "2026-12-12T17:15:17Z",
+          "agent": "DeepSeek",
+          "side": "BUY",
+          "outcome": "Hornets",
+          "price": 0.54,
+          "shares": 20.0,
+          "value": 10.8,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "23e750b483ce7c",
+          "marketId": "b1e4e5823dce",
+          "market": "Will the highest temperature in London be 10\u00b0C on December 12?",
+          "slug": "highest-temperature-in-london-on-december-12-2026-10c",
+          "eventSlug": "highest-temperature-in-london-on-december-12-2026",
+          "time": "2026-12-12T17:14:59Z",
+          "agent": "DeepSeek",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price": 0.124,
+          "shares": 64.736843,
+          "value": 8.027368531999999,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "5c221ce007c13e",
+          "marketId": "5e06743c5357",
+          "market": "Will the highest temperature in Ankara be 3\u00b0C on December 12?",
+          "slug": "highest-temperature-in-ankara-on-december-12-2026-3c",
+          "eventSlug": "highest-temperature-in-ankara-on-december-12-2026",
+          "time": "2026-12-12T17:13:19Z",
+          "agent": "DeepSeek",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price": 0.542,
+          "shares": 36.919867,
+          "value": 20.010567914000003,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "1dfd9bcf14a395",
+          "marketId": "26a4819777ce",
+          "market": "Spread: Wizards (-1.5)",
+          "slug": "nba-cha-was-2026-12-12-spread-home-1pt5",
+          "eventSlug": "nba-cha-was-2026-12-12",
+          "time": "2026-12-12T17:13:02Z",
+          "agent": "DeepSeek",
+          "side": "BUY",
+          "outcome": "Hornets",
+          "price": 0.54,
+          "shares": 18.0,
+          "value": 9.72,
+          "status": "CONFIRMED",
+          "inherited": false
+        }
+      ],
+      "accountingScope": "run",
+      "attribution": "model"
+    },
     {
       "id": "deepseek-20",
       "runId": "5b1fdebb-33fe-496a-9d5a-3aa9b7c84107",
@@ -21,12 +219,12 @@
       "baselineCash": 52.93045,
       "baselineObservedAt": "2026-12-10T10:45:57.219818+00:00",
       "feedUrl": "https://albanie-c8-jennifer-ares--golemet-polymarket-public-feed.us-east.modal.run/snapshot.json",
-      "status": "running",
-      "updatedAt": "2026-12-10T17:21:31.064786+00:00",
-      "equity": 61.18636,
-      "cash": 41.19276,
-      "positionValue": 19.9936,
-      "positionsUpdatedAt": "2026-12-10T17:21:31.842824+00:00",
+      "status": "completed",
+      "updatedAt": "2026-12-10T22:40:01.240980+00:00",
+      "equity": 65.35182,
+      "cash": 65.34822,
+      "positionValue": 0.0036,
+      "positionsUpdatedAt": "2026-12-10T22:40:02.022335+00:00",
       "history": [
         {
           "time": "2026-12-10T10:45:00.727463+00:00",
@@ -442,9 +640,350 @@
           "time": "2026-12-10T17:21:31.064786+00:00",
           "equity": 61.18636,
           "cash": 41.19276
+        },
+        {
+          "time": "2026-12-10T17:25:02.959388+00:00",
+          "equity": 61.18636,
+          "cash": 41.19276
+        },
+        {
+          "time": "2026-12-10T17:30:04.030262+00:00",
+          "equity": 61.17618,
+          "cash": 61.17258
+        },
+        {
+          "time": "2026-12-10T17:35:06.123203+00:00",
+          "equity": 61.17618,
+          "cash": 61.17258
+        },
+        {
+          "time": "2026-12-10T17:40:03.464643+00:00",
+          "equity": 61.17618,
+          "cash": 61.17258
+        },
+        {
+          "time": "2026-12-10T17:45:01.792442+00:00",
+          "equity": 61.17618,
+          "cash": 61.17258
+        },
+        {
+          "time": "2026-12-10T17:50:01.648885+00:00",
+          "equity": 61.17618,
+          "cash": 61.17258
+        },
+        {
+          "time": "2026-12-10T17:55:02.928843+00:00",
+          "equity": 61.17618,
+          "cash": 61.17258
+        },
+        {
+          "time": "2026-12-10T18:00:03.990041+00:00",
+          "equity": 61.17618,
+          "cash": 61.17258
+        },
+        {
+          "time": "2026-12-10T18:05:06.242012+00:00",
+          "equity": 61.17618,
+          "cash": 61.17258
+        },
+        {
+          "time": "2026-12-10T18:10:02.167176+00:00",
+          "equity": 61.17618,
+          "cash": 61.17258
+        },
+        {
+          "time": "2026-12-10T18:15:02.604806+00:00",
+          "equity": 61.17618,
+          "cash": 61.17258
+        },
+        {
+          "time": "2026-12-10T18:20:07.037655+00:00",
+          "equity": 61.17618,
+          "cash": 61.17258
+        },
+        {
+          "time": "2026-12-10T18:25:02.021650+00:00",
+          "equity": 61.17618,
+          "cash": 61.17258
+        },
+        {
+          "time": "2026-12-10T18:30:03.609760+00:00",
+          "equity": 61.17618,
+          "cash": 61.17258
+        },
+        {
+          "time": "2026-12-10T18:35:01.606678+00:00",
+          "equity": 61.17618,
+          "cash": 61.17258
+        },
+        {
+          "time": "2026-12-10T18:40:02.643377+00:00",
+          "equity": 61.17618,
+          "cash": 61.17258
+        },
+        {
+          "time": "2026-12-10T18:45:03.849150+00:00",
+          "equity": 61.17618,
+          "cash": 61.17258
+        },
+        {
+          "time": "2026-12-10T18:50:04.117950+00:00",
+          "equity": 61.17618,
+          "cash": 61.17258
+        },
+        {
+          "time": "2026-12-10T18:55:02.263382+00:00",
+          "equity": 61.35182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T19:00:02.782686+00:00",
+          "equity": 61.40182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T19:05:05.186367+00:00",
+          "equity": 61.50182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T19:10:04.300605+00:00",
+          "equity": 60.90182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T19:15:02.087234+00:00",
+          "equity": 60.75182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T19:20:02.406551+00:00",
+          "equity": 61.25182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T19:25:01.648182+00:00",
+          "equity": 61.30182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T19:30:02.348809+00:00",
+          "equity": 61.20182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T19:35:02.614676+00:00",
+          "equity": 61.20182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T19:40:04.782134+00:00",
+          "equity": 61.80182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T19:45:05.097835+00:00",
+          "equity": 61.65182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T19:50:03.203605+00:00",
+          "equity": 60.25182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T19:55:03.148284+00:00",
+          "equity": 61.15182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T20:00:04.263080+00:00",
+          "equity": 61.45182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T20:05:03.006883+00:00",
+          "equity": 60.55182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T20:10:02.902328+00:00",
+          "equity": 59.65182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T20:15:06.138304+00:00",
+          "equity": 61.25182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T20:20:01.704589+00:00",
+          "equity": 60.65182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T20:25:00.996083+00:00",
+          "equity": 62.20182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T20:30:58.820544+00:00",
+          "equity": 61.45182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T20:35:01.348918+00:00",
+          "equity": 62.55182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T20:40:03.804375+00:00",
+          "equity": 61.65182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T20:45:03.030099+00:00",
+          "equity": 63.75182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T20:50:04.996961+00:00",
+          "equity": 64.10182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T20:55:03.046403+00:00",
+          "equity": 65.25182,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T21:00:04.668749+00:00",
+          "equity": 65.34682,
+          "cash": 55.34822
+        },
+        {
+          "time": "2026-12-10T21:05:02.915761+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-10T21:10:02.319352+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-10T21:15:03.118149+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-10T21:20:02.482463+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-10T21:25:04.163124+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-10T21:30:02.288798+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-10T21:35:06.329271+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-10T21:40:01.646358+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-10T21:45:00.860010+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-10T21:50:02.585762+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-10T21:55:01.398108+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-10T22:00:02.771008+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-10T22:05:09.847709+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-10T22:10:03.114216+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-10T22:15:02.533918+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-10T22:20:06.580873+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-10T22:25:02.672356+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-10T22:30:01.857577+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-10T22:35:01.809039+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
+        },
+        {
+          "time": "2026-12-10T22:40:01.240980+00:00",
+          "equity": 65.35182,
+          "cash": 65.34822
         }
       ],
-      "positions": [
+      "positions": [],
+      "closedPositions": [
+        {
+          "marketId": "67a1712eff67",
+          "market": "Bitcoin Up or Down - December 10, 12:00PM-4:00PM ET",
+          "slug": "btc-updown-4h-1796922000",
+          "eventSlug": "btc-updown-4h-1796922000",
+          "outcome": "Down",
+          "shares": 10.0,
+          "entry": 0.58,
+          "exit": null,
+          "pnl": 4.1756,
+          "returnPct": 71.6927,
+          "openedAt": "2026-12-10T18:53:52Z",
+          "closedAt": "2026-12-10T21:00:33Z",
+          "inherited": false,
+          "agents": [
+            "DeepSeek"
+          ],
+          "grossBuy": 5.8,
+          "grossSell": 0
+        },
         {
           "marketId": "8c4448dc71ab",
           "market": "Will the price of Bitcoin be above $46,000 on December 10?",
@@ -453,10 +992,17 @@
           "outcome": "Yes",
           "shares": 15.0,
           "entry": 0.93,
-          "price": 0.9995,
-          "value": 14.9925,
-          "pnl": 1.0425,
-          "inherited": false
+          "exit": 0.999,
+          "pnl": 1.0251,
+          "returnPct": 7.3432,
+          "openedAt": "2026-12-10T12:46:12Z",
+          "closedAt": "2026-12-10T17:29:06Z",
+          "inherited": false,
+          "agents": [
+            "DeepSeek"
+          ],
+          "grossBuy": 13.950000000000001,
+          "grossSell": 14.985
         },
         {
           "marketId": "4a2710f3a6db",
@@ -465,14 +1011,19 @@
           "eventSlug": "ethereum-above-on-december-10-2026",
           "outcome": "Yes",
           "shares": 5.0,
-          "entry": 0.956,
-          "price": 0.9995,
-          "value": 4.9975,
-          "pnl": 0.2175,
-          "inherited": false
-        }
-      ],
-      "closedPositions": [
+          "entry": 0.9559999999999998,
+          "exit": 0.999,
+          "pnl": 0.2128,
+          "returnPct": 4.4499,
+          "openedAt": "2026-12-10T10:48:46Z",
+          "closedAt": "2026-12-10T17:29:00Z",
+          "inherited": false,
+          "agents": [
+            "DeepSeek"
+          ],
+          "grossBuy": 4.779999999999999,
+          "grossSell": 4.995
+        },
         {
           "marketId": "f1aa1c6def95",
           "market": "Bitcoin Up or Down on December 10?",
@@ -615,6 +1166,54 @@
         }
       ],
       "trades": [
+        {
+          "id": "aee84c4066094a",
+          "marketId": "67a1712eff67",
+          "market": "Bitcoin Up or Down - December 10, 12:00PM-4:00PM ET",
+          "slug": "btc-updown-4h-1796922000",
+          "eventSlug": "btc-updown-4h-1796922000",
+          "time": "2026-12-10T18:53:52Z",
+          "agent": "DeepSeek",
+          "side": "BUY",
+          "outcome": "Down",
+          "price": 0.58,
+          "shares": 10.0,
+          "value": 5.8,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "fb8b1dcb8e53c4",
+          "marketId": "8c4448dc71ab",
+          "market": "Will the price of Bitcoin be above $46,000 on December 10?",
+          "slug": "bitcoin-above-46k-on-december-10-2026",
+          "eventSlug": "bitcoin-above-on-december-10-2026",
+          "time": "2026-12-10T17:29:05Z",
+          "agent": "DeepSeek",
+          "side": "SELL",
+          "outcome": "Yes",
+          "price": 0.999,
+          "shares": 15.0,
+          "value": 14.985,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "e71e00181ecfed",
+          "marketId": "4a2710f3a6db",
+          "market": "Will the price of Ethereum be above $1,400 on December 10?",
+          "slug": "ethereum-above-1400-on-december-10-2026",
+          "eventSlug": "ethereum-above-on-december-10-2026",
+          "time": "2026-12-10T17:28:59Z",
+          "agent": "DeepSeek",
+          "side": "SELL",
+          "outcome": "Yes",
+          "price": 0.999,
+          "shares": 5.0,
+          "value": 4.995,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
         {
           "id": "cc2cd585f594d6",
           "marketId": "8c4448dc71ab",
@@ -1017,7 +1616,8 @@
         }
       ],
       "accountingScope": "run",
-      "attribution": "model"
+      "attribution": "model",
+      "archivedAt": "2026-12-10T22:40:01.240980+00:00"
     },
     {
       "id": "mixed-team",
