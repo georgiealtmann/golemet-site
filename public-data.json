@@ -1,10 +1,86 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-13T05:58:36.260071+00:00",
+  "updatedAt": "2026-12-13T19:52:08.001773+00:00",
   "currency": "USD",
   "refreshSeconds": 300,
-  "defaultRunId": "carbon",
+  "defaultRunId": "astra",
   "teams": [
+    {
+      "id": "astra",
+      "runId": "e79285c8-7416-44b4-88df-636d0b5a999c",
+      "name": "GPT-6.3 Astra",
+      "models": [
+        "Astra"
+      ],
+      "agentCount": 1,
+      "durationHours": 12,
+      "budget": 250,
+      "startedAt": "2026-12-13T19:41:50.955898+00:00",
+      "endsAt": "2026-12-14T07:41:50.955898+00:00",
+      "baseline": 249.982588,
+      "baselineCash": 249.982588,
+      "baselineObservedAt": "2026-12-13T19:41:56.129647+00:00",
+      "feedUrl": "https://albanie-c8-jennifer-ares--golemet-polymarket-public-feed.us-east.modal.run/snapshot.json",
+      "status": "running",
+      "updatedAt": "2026-12-13T19:52:08.001773+00:00",
+      "equity": 247.238988,
+      "cash": 241.338988,
+      "positionValue": 5.9,
+      "positionsUpdatedAt": "2026-12-13T19:52:08.896485+00:00",
+      "history": [
+        {
+          "time": "2026-12-13T19:41:56.129647+00:00",
+          "equity": 249.982588,
+          "cash": 249.982588
+        },
+        {
+          "time": "2026-12-13T19:46:51.473311+00:00",
+          "cash": 241.338988,
+          "equity": 247.838988
+        },
+        {
+          "time": "2026-12-13T19:52:08.001773+00:00",
+          "equity": 247.238988,
+          "cash": 241.338988
+        }
+      ],
+      "positions": [
+        {
+          "marketId": "95d20d0a0460",
+          "market": "Shedeur Sanders: Rushing Yards O/U 24.5",
+          "slug": "nfl-atl-cle-2026-12-13-ryd-shedeur-sanders-24pt5",
+          "eventSlug": "nfl-atl-cle-2026-12-13-player-props",
+          "outcome": "Under",
+          "shares": 20.0,
+          "entry": 0.42,
+          "price": 0.295,
+          "value": 5.9,
+          "pnl": -2.5,
+          "inherited": false
+        }
+      ],
+      "closedPositions": [],
+      "trades": [
+        {
+          "id": "0d2b751d94656a",
+          "marketId": "95d20d0a0460",
+          "market": "Shedeur Sanders: Rushing Yards O/U 24.5",
+          "slug": "nfl-atl-cle-2026-12-13-ryd-shedeur-sanders-24pt5",
+          "eventSlug": "nfl-atl-cle-2026-12-13-player-props",
+          "time": "2026-12-13T19:43:32Z",
+          "agent": "Astra",
+          "side": "BUY",
+          "outcome": "Under",
+          "price": 0.42,
+          "shares": 20.0,
+          "value": 8.4,
+          "status": "CONFIRMED",
+          "inherited": false
+        }
+      ],
+      "accountingScope": "run",
+      "attribution": "model"
+    },
     {
       "id": "carbon",
       "runId": "82b584bf-6180-4454-bb49-a09b9a9ee0ca",
@@ -21,12 +97,12 @@
       "baselineCash": 50.007311,
       "baselineObservedAt": "2026-12-13T05:35:24.040888+00:00",
       "feedUrl": "https://albanie-c8-jennifer-ares--golemet-polymarket-public-feed.us-east.modal.run/snapshot.json",
-      "status": "running",
-      "updatedAt": "2026-12-13T05:58:36.260071+00:00",
-      "equity": 50.010911,
-      "cash": 50.007311,
+      "status": "cancelled",
+      "updatedAt": "2026-12-13T17:40:36.141088+00:00",
+      "equity": 64.58576,
+      "cash": 64.58216,
       "positionValue": 0.0036,
-      "positionsUpdatedAt": "2026-12-13T05:58:37.115532+00:00",
+      "positionsUpdatedAt": "2026-12-13T17:40:33.689971+00:00",
       "history": [
         {
           "time": "2026-12-13T05:35:24.040888+00:00",
@@ -34,16 +110,1007 @@
           "cash": 50.007311
         },
         {
-          "time": "2026-12-13T05:58:36.260071+00:00",
+          "time": "2026-12-13T06:02:20.724861+00:00",
           "equity": 50.010911,
           "cash": 50.007311
+        },
+        {
+          "time": "2026-12-13T06:05:06.009955+00:00",
+          "equity": 50.010911,
+          "cash": 50.007311
+        },
+        {
+          "time": "2026-12-13T06:10:11.143817+00:00",
+          "equity": 50.010911,
+          "cash": 50.007311
+        },
+        {
+          "time": "2026-12-13T06:15:10.094202+00:00",
+          "equity": 50.010911,
+          "cash": 50.007311
+        },
+        {
+          "time": "2026-12-13T06:20:06.688041+00:00",
+          "equity": 50.010911,
+          "cash": 50.007311
+        },
+        {
+          "time": "2026-12-13T06:25:10.192665+00:00",
+          "equity": 50.010911,
+          "cash": 50.007311
+        },
+        {
+          "time": "2026-12-13T06:30:06.409250+00:00",
+          "equity": 50.010911,
+          "cash": 50.007311
+        },
+        {
+          "time": "2026-12-13T06:35:06.446822+00:00",
+          "equity": 50.010911,
+          "cash": 50.007311
+        },
+        {
+          "time": "2026-12-13T06:40:10.415406+00:00",
+          "equity": 50.010911,
+          "cash": 50.007311
+        },
+        {
+          "time": "2026-12-13T06:45:04.813156+00:00",
+          "equity": 50.010911,
+          "cash": 50.007311
+        },
+        {
+          "time": "2026-12-13T06:50:08.186383+00:00",
+          "equity": 50.008421,
+          "cash": 40.782721
+        },
+        {
+          "time": "2026-12-13T06:55:06.825522+00:00",
+          "equity": 64.254921,
+          "cash": 40.782721
+        },
+        {
+          "time": "2026-12-13T07:00:05.473979+00:00",
+          "equity": 72.170541,
+          "cash": 57.259541
+        },
+        {
+          "time": "2026-12-13T07:05:08.750522+00:00",
+          "equity": 72.17886,
+          "cash": 66.26136
+        },
+        {
+          "time": "2026-12-13T07:10:09.487272+00:00",
+          "equity": 72.21276,
+          "cash": 66.26136
+        },
+        {
+          "time": "2026-12-13T07:15:06.734500+00:00",
+          "equity": 72.25906,
+          "cash": 66.26136
+        },
+        {
+          "time": "2026-12-13T07:20:07.026302+00:00",
+          "equity": 72.31156,
+          "cash": 66.26136
+        },
+        {
+          "time": "2026-12-13T07:25:08.253755+00:00",
+          "equity": 72.29916,
+          "cash": 66.26136
+        },
+        {
+          "time": "2026-12-13T07:30:09.936599+00:00",
+          "equity": 72.24676,
+          "cash": 66.26136
+        },
+        {
+          "time": "2026-12-13T07:35:09.681559+00:00",
+          "equity": 72.22826,
+          "cash": 66.26136
+        },
+        {
+          "time": "2026-12-13T07:40:09.862784+00:00",
+          "equity": 72.33616,
+          "cash": 66.26136
+        },
+        {
+          "time": "2026-12-13T07:45:07.341870+00:00",
+          "equity": 72.34236,
+          "cash": 66.26136
+        },
+        {
+          "time": "2026-12-13T07:50:08.883687+00:00",
+          "equity": 72.35166,
+          "cash": 66.26136
+        },
+        {
+          "time": "2026-12-13T07:55:07.304595+00:00",
+          "equity": 72.38246,
+          "cash": 66.26136
+        },
+        {
+          "time": "2026-12-13T08:00:08.513283+00:00",
+          "equity": 72.35466,
+          "cash": 66.26136
+        },
+        {
+          "time": "2026-12-13T08:05:05.153664+00:00",
+          "equity": 72.35466,
+          "cash": 66.26136
+        },
+        {
+          "time": "2026-12-13T08:10:05.822515+00:00",
+          "equity": 72.35776,
+          "cash": 66.26136
+        },
+        {
+          "time": "2026-12-13T08:15:05.145700+00:00",
+          "equity": 72.36086,
+          "cash": 66.26136
+        },
+        {
+          "time": "2026-12-13T08:20:05.269951+00:00",
+          "equity": 72.38246,
+          "cash": 66.26136
+        },
+        {
+          "time": "2026-12-13T08:25:06.608776+00:00",
+          "equity": 72.37326,
+          "cash": 66.26136
+        },
+        {
+          "time": "2026-12-13T08:30:06.128737+00:00",
+          "equity": 72.37016,
+          "cash": 66.26136
+        },
+        {
+          "time": "2026-12-13T08:35:04.315441+00:00",
+          "equity": 72.37936,
+          "cash": 66.26136
+        },
+        {
+          "time": "2026-12-13T08:40:07.374933+00:00",
+          "equity": 72.46626,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T08:45:06.316130+00:00",
+          "equity": 72.46626,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T08:50:05.081509+00:00",
+          "equity": 72.46626,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T08:55:09.239124+00:00",
+          "equity": 72.46626,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T09:00:07.436821+00:00",
+          "equity": 72.46936,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T09:05:05.082651+00:00",
+          "equity": 72.46936,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T09:10:06.080201+00:00",
+          "equity": 72.52746,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T09:15:06.506835+00:00",
+          "equity": 72.53396,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T09:20:05.406062+00:00",
+          "equity": 72.57976,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T09:25:05.034616+00:00",
+          "equity": 72.55976,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T09:30:05.641086+00:00",
+          "equity": 72.56286,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T09:35:06.007476+00:00",
+          "equity": 72.58786,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T09:40:06.209259+00:00",
+          "equity": 72.59096,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T09:45:06.259391+00:00",
+          "equity": 72.59096,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T09:50:07.370050+00:00",
+          "equity": 72.59096,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T09:55:05.428849+00:00",
+          "equity": 72.59096,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T10:00:06.092824+00:00",
+          "equity": 72.57866,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T10:05:05.455627+00:00",
+          "equity": 72.59716,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T10:10:05.953230+00:00",
+          "equity": 72.60716,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T10:15:07.618668+00:00",
+          "equity": 72.60716,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T10:20:07.215169+00:00",
+          "equity": 72.61026,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T10:25:06.520931+00:00",
+          "equity": 72.60526,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T10:30:19.012283+00:00",
+          "equity": 72.60526,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T10:35:06.808844+00:00",
+          "equity": 72.58976,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T10:40:07.542778+00:00",
+          "equity": 72.58976,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T10:45:07.596273+00:00",
+          "equity": 72.60836,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T10:50:06.630725+00:00",
+          "equity": 72.61836,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T10:55:11.795298+00:00",
+          "equity": 72.61836,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T11:00:07.236217+00:00",
+          "equity": 72.61836,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T11:05:13.879384+00:00",
+          "equity": 72.61836,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T11:10:06.947951+00:00",
+          "equity": 72.63066,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T11:15:07.182746+00:00",
+          "equity": 72.63066,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T11:20:07.653248+00:00",
+          "equity": 72.63066,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T11:25:08.887375+00:00",
+          "equity": 72.63066,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T11:30:07.866657+00:00",
+          "equity": 72.63066,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T11:35:06.433715+00:00",
+          "equity": 72.63066,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T11:40:05.615186+00:00",
+          "equity": 72.63686,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T11:45:07.109733+00:00",
+          "equity": 72.63686,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T11:50:08.963365+00:00",
+          "equity": 72.63686,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T11:55:06.286614+00:00",
+          "equity": 72.63686,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T12:00:06.504467+00:00",
+          "equity": 72.65686,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T12:05:05.749771+00:00",
+          "equity": 72.65686,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T12:10:08.361684+00:00",
+          "equity": 72.65686,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T12:15:07.677099+00:00",
+          "equity": 72.65686,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T12:20:05.988603+00:00",
+          "equity": 72.65686,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T12:25:06.628384+00:00",
+          "equity": 72.65686,
+          "cash": 56.49136
+        },
+        {
+          "time": "2026-12-13T12:30:09.581488+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T12:35:10.263110+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T12:40:10.124799+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T12:45:09.223740+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T12:50:08.976606+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T12:55:10.446109+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T13:00:09.081750+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T13:05:10.812836+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T13:10:10.794519+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T13:15:10.960788+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T13:20:12.464775+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T13:25:10.086163+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T13:30:10.396166+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T13:35:10.156194+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T13:40:13.652697+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T13:45:10.850197+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T13:50:12.463382+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T13:55:10.279152+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T14:00:11.062248+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T14:05:10.302548+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T14:10:19.440674+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T14:15:12.561190+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T14:20:08.408345+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T14:25:10.409722+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T14:30:09.152821+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T14:35:10.944637+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T14:40:08.768288+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T14:45:10.707213+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T14:50:12.798635+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T14:55:10.466375+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T15:00:08.260805+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T15:05:10.882844+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T15:10:14.968627+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T15:15:10.250673+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T15:20:10.682278+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T15:25:24.453584+00:00",
+          "equity": 68.11231,
+          "cash": 51.94681
+        },
+        {
+          "time": "2026-12-13T15:30:44.242139+00:00",
+          "equity": 68.12041,
+          "cash": 68.11681
+        },
+        {
+          "time": "2026-12-13T15:35:12.720596+00:00",
+          "equity": 68.12041,
+          "cash": 68.11681
+        },
+        {
+          "time": "2026-12-13T15:40:09.367768+00:00",
+          "equity": 68.12041,
+          "cash": 68.11681
+        },
+        {
+          "time": "2026-12-13T15:45:10.912700+00:00",
+          "equity": 68.12041,
+          "cash": 68.11681
+        },
+        {
+          "time": "2026-12-13T15:50:09.633536+00:00",
+          "equity": 68.12041,
+          "cash": 68.11681
+        },
+        {
+          "time": "2026-12-13T15:55:10.642175+00:00",
+          "equity": 68.12041,
+          "cash": 68.11681
+        },
+        {
+          "time": "2026-12-13T16:00:10.631866+00:00",
+          "equity": 68.12041,
+          "cash": 68.11681
+        },
+        {
+          "time": "2026-12-13T16:05:10.669239+00:00",
+          "equity": 68.12041,
+          "cash": 68.11681
+        },
+        {
+          "time": "2026-12-13T16:10:10.448267+00:00",
+          "equity": 68.12041,
+          "cash": 68.11681
+        },
+        {
+          "time": "2026-12-13T16:15:15.331667+00:00",
+          "equity": 68.12041,
+          "cash": 68.11681
+        },
+        {
+          "time": "2026-12-13T16:20:10.841156+00:00",
+          "equity": 68.12041,
+          "cash": 68.11681
+        },
+        {
+          "time": "2026-12-13T16:25:11.310372+00:00",
+          "equity": 66.33576,
+          "cash": 64.58216
+        },
+        {
+          "time": "2026-12-13T16:30:15.871327+00:00",
+          "equity": 64.58576,
+          "cash": 64.58216
+        },
+        {
+          "time": "2026-12-13T16:35:11.945690+00:00",
+          "equity": 64.58576,
+          "cash": 64.58216
+        },
+        {
+          "time": "2026-12-13T16:40:12.890722+00:00",
+          "equity": 64.58576,
+          "cash": 64.58216
+        },
+        {
+          "time": "2026-12-13T16:45:11.827209+00:00",
+          "equity": 64.58576,
+          "cash": 64.58216
+        },
+        {
+          "time": "2026-12-13T16:50:18.727431+00:00",
+          "equity": 64.58576,
+          "cash": 64.58216
+        },
+        {
+          "time": "2026-12-13T16:55:12.251467+00:00",
+          "equity": 64.58576,
+          "cash": 64.58216
+        },
+        {
+          "time": "2026-12-13T17:00:09.256048+00:00",
+          "equity": 64.58576,
+          "cash": 64.58216
+        },
+        {
+          "time": "2026-12-13T17:05:09.344454+00:00",
+          "equity": 64.58576,
+          "cash": 64.58216
+        },
+        {
+          "time": "2026-12-13T17:10:41.282172+00:00",
+          "equity": 64.58576,
+          "cash": 64.58216
+        },
+        {
+          "time": "2026-12-13T17:15:07.744477+00:00",
+          "equity": 64.58576,
+          "cash": 64.58216
+        },
+        {
+          "time": "2026-12-13T17:20:07.620235+00:00",
+          "equity": 64.58576,
+          "cash": 64.58216
+        },
+        {
+          "time": "2026-12-13T17:25:13.358078+00:00",
+          "equity": 64.58576,
+          "cash": 64.58216
+        },
+        {
+          "time": "2026-12-13T17:30:07.246461+00:00",
+          "equity": 64.58576,
+          "cash": 64.58216
+        },
+        {
+          "time": "2026-12-13T17:35:07.705261+00:00",
+          "equity": 64.58576,
+          "cash": 64.58216
+        },
+        {
+          "time": "2026-12-13T17:40:36.141088+00:00",
+          "equity": 64.58576,
+          "cash": 64.58216
         }
       ],
-      "positions": [],
-      "closedPositions": [],
-      "trades": [],
+      "positions": [
+        {
+          "marketId": "24d67f5f014b",
+          "market": "XRP Up or Down - December 13, 11:20AM-11:25AM ET",
+          "slug": "xrp-updown-5m-1797178800",
+          "eventSlug": "xrp-updown-5m-1797178800",
+          "outcome": "Up",
+          "shares": 350.0,
+          "entry": 0.01,
+          "price": 0.0,
+          "value": 0.0,
+          "pnl": -3.5,
+          "inherited": false
+        },
+        {
+          "marketId": "94358b81ae12",
+          "market": "Dogecoin Up or Down - December 13, 7:20AM-7:25AM ET",
+          "slug": "doge-updown-5m-1797164400",
+          "eventSlug": "doge-updown-5m-1797164400",
+          "outcome": "Up",
+          "shares": 450.0,
+          "entry": 0.01,
+          "price": 0.0,
+          "value": 0.0,
+          "pnl": -4.5,
+          "inherited": false
+        }
+      ],
+      "closedPositions": [
+        {
+          "marketId": "2169d0870dd5",
+          "market": "Will the highest temperature in Tokyo be 12°C on December 13?",
+          "slug": "highest-temperature-in-tokyo-on-december-13-2026-12c",
+          "eventSlug": "highest-temperature-in-tokyo-on-december-13-2026",
+          "outcome": "No",
+          "shares": 6.17,
+          "entry": 0.94,
+          "exit": null,
+          "pnl": 0.3752,
+          "returnPct": 6.4748,
+          "openedAt": "2026-12-13T06:45:27Z",
+          "closedAt": "2026-12-13T15:27:50Z",
+          "inherited": false,
+          "agents": [
+            "Carbon"
+          ],
+          "grossBuy": 5.799799999999999,
+          "grossSell": 0
+        },
+        {
+          "marketId": "acaad123647a",
+          "market": "Will the highest temperature in Busan be 11°C on December 13?",
+          "slug": "highest-temperature-in-busan-on-december-13-2026-11c",
+          "eventSlug": "highest-temperature-in-busan-on-december-13-2026",
+          "outcome": "Yes",
+          "shares": 10.0,
+          "entry": 0.977,
+          "exit": null,
+          "pnl": 0.23,
+          "returnPct": 2.3541,
+          "openedAt": "2026-12-13T08:38:16Z",
+          "closedAt": "2026-12-13T15:25:52Z",
+          "inherited": false,
+          "agents": [
+            "Carbon"
+          ],
+          "grossBuy": 9.77,
+          "grossSell": 0
+        },
+        {
+          "marketId": "5231b739f088",
+          "market": "Ethereum Up or Down - December 13, 1:00AM-2:00AM ET",
+          "slug": "eth-updown-1h-1797141600",
+          "eventSlug": "eth-updown-1h-1797141600",
+          "outcome": "Down",
+          "shares": 18.1818,
+          "entry": 0.10999999999999999,
+          "exit": 0.8969044006069803,
+          "pnl": 14.7937,
+          "returnPct": 733.1962,
+          "openedAt": "2026-12-13T06:45:31Z",
+          "closedAt": "2026-12-13T07:00:43Z",
+          "inherited": false,
+          "agents": [
+            "Carbon"
+          ],
+          "grossBuy": 2.00000009,
+          "grossSell": 11.8212
+        },
+        {
+          "marketId": "2501f2a6f055",
+          "market": "BNB Up or Down - December 13, 1:00AM-2:00AM ET",
+          "slug": "bnb-updown-1h-1797141600",
+          "eventSlug": "bnb-updown-1h-1797141600",
+          "outcome": "Down",
+          "shares": 10.0,
+          "entry": 0.14,
+          "exit": 0.98,
+          "pnl": 8.4667,
+          "returnPct": 599.6246,
+          "openedAt": "2026-12-13T06:45:34Z",
+          "closedAt": "2026-12-13T07:00:40Z",
+          "inherited": false,
+          "agents": [
+            "Carbon"
+          ],
+          "grossBuy": 1.4000000000000001,
+          "grossSell": 5.88
+        },
+        {
+          "marketId": "ee069e1f9337",
+          "market": "Bitcoin Up or Down - December 13, 1:00AM-2:00AM ET",
+          "slug": "btc-updown-1h-1797141600",
+          "eventSlug": "btc-updown-1h-1797141600",
+          "outcome": "Up",
+          "shares": 54.9933,
+          "entry": 0.02,
+          "exit": null,
+          "pnl": -1.2117,
+          "returnPct": -100.0,
+          "openedAt": "2026-12-13T06:57:29Z",
+          "closedAt": "2026-12-13T07:00:28Z",
+          "inherited": false,
+          "agents": [
+            "Carbon"
+          ],
+          "grossBuy": 1.0998666799999999,
+          "grossSell": 0
+        }
+      ],
+      "trades": [
+        {
+          "id": "96d5fb0d1b4ecd",
+          "marketId": "24d67f5f014b",
+          "market": "XRP Up or Down - December 13, 11:20AM-11:25AM ET",
+          "slug": "xrp-updown-5m-1797178800",
+          "eventSlug": "xrp-updown-5m-1797178800",
+          "time": "2026-12-13T16:24:58Z",
+          "agent": "Carbon",
+          "side": "BUY",
+          "outcome": "Up",
+          "price": 0.01,
+          "shares": 350.0,
+          "value": 3.5,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "be119aadec3b5c",
+          "marketId": "94358b81ae12",
+          "market": "Dogecoin Up or Down - December 13, 7:20AM-7:25AM ET",
+          "slug": "doge-updown-5m-1797164400",
+          "eventSlug": "doge-updown-5m-1797164400",
+          "time": "2026-12-13T12:25:27Z",
+          "agent": "Carbon",
+          "side": "BUY",
+          "outcome": "Up",
+          "price": 0.01,
+          "shares": 450.0,
+          "value": 4.5,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "0b11ce76a913f7",
+          "marketId": "acaad123647a",
+          "market": "Will the highest temperature in Busan be 11°C on December 13?",
+          "slug": "highest-temperature-in-busan-on-december-13-2026-11c",
+          "eventSlug": "highest-temperature-in-busan-on-december-13-2026",
+          "time": "2026-12-13T08:38:16Z",
+          "agent": "Carbon",
+          "side": "BUY",
+          "outcome": "Yes",
+          "price": 0.977,
+          "shares": 10.0,
+          "value": 9.77,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "4b828c1f1528f6",
+          "marketId": "2501f2a6f055",
+          "market": "BNB Up or Down - December 13, 1:00AM-2:00AM ET",
+          "slug": "bnb-updown-1h-1797141600",
+          "eventSlug": "bnb-updown-1h-1797141600",
+          "time": "2026-12-13T06:59:26Z",
+          "agent": "Carbon",
+          "side": "SELL",
+          "outcome": "Down",
+          "price": 0.98,
+          "shares": 6.0,
+          "value": 5.88,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "ee5c3489142b48",
+          "marketId": "5231b739f088",
+          "market": "Ethereum Up or Down - December 13, 1:00AM-2:00AM ET",
+          "slug": "eth-updown-1h-1797141600",
+          "eventSlug": "eth-updown-1h-1797141600",
+          "time": "2026-12-13T06:59:24Z",
+          "agent": "Carbon",
+          "side": "SELL",
+          "outcome": "Down",
+          "price": 0.99,
+          "shares": 5.0,
+          "value": 4.95,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "1871bf6231fda5",
+          "marketId": "ee069e1f9337",
+          "market": "Bitcoin Up or Down - December 13, 1:00AM-2:00AM ET",
+          "slug": "btc-updown-1h-1797141600",
+          "eventSlug": "btc-updown-1h-1797141600",
+          "time": "2026-12-13T06:57:29Z",
+          "agent": "Carbon",
+          "side": "BUY",
+          "outcome": "Up",
+          "price": 0.02,
+          "shares": 54.993334,
+          "value": 1.0998666799999999,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "a45bb6920a7bd4",
+          "marketId": "5231b739f088",
+          "market": "Ethereum Up or Down - December 13, 1:00AM-2:00AM ET",
+          "slug": "eth-updown-1h-1797141600",
+          "eventSlug": "eth-updown-1h-1797141600",
+          "time": "2026-12-13T06:57:27Z",
+          "agent": "Carbon",
+          "side": "SELL",
+          "outcome": "Down",
+          "price": 0.84,
+          "shares": 8.18,
+          "value": 6.871199999999999,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "e6961c4b82793b",
+          "marketId": "2501f2a6f055",
+          "market": "BNB Up or Down - December 13, 1:00AM-2:00AM ET",
+          "slug": "bnb-updown-1h-1797141600",
+          "eventSlug": "bnb-updown-1h-1797141600",
+          "time": "2026-12-13T06:45:34Z",
+          "agent": "Carbon",
+          "side": "BUY",
+          "outcome": "Down",
+          "price": 0.14,
+          "shares": 10.0,
+          "value": 1.4000000000000001,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "6059e5ea408f94",
+          "marketId": "5231b739f088",
+          "market": "Ethereum Up or Down - December 13, 1:00AM-2:00AM ET",
+          "slug": "eth-updown-1h-1797141600",
+          "eventSlug": "eth-updown-1h-1797141600",
+          "time": "2026-12-13T06:45:31Z",
+          "agent": "Carbon",
+          "side": "BUY",
+          "outcome": "Down",
+          "price": 0.11,
+          "shares": 18.181819,
+          "value": 2.00000009,
+          "status": "CONFIRMED",
+          "inherited": false
+        },
+        {
+          "id": "c62f52275506c1",
+          "marketId": "2169d0870dd5",
+          "market": "Will the highest temperature in Tokyo be 12°C on December 13?",
+          "slug": "highest-temperature-in-tokyo-on-december-13-2026-12c",
+          "eventSlug": "highest-temperature-in-tokyo-on-december-13-2026",
+          "time": "2026-12-13T06:45:27Z",
+          "agent": "Carbon",
+          "side": "BUY",
+          "outcome": "No",
+          "price": 0.94,
+          "shares": 6.17,
+          "value": 5.799799999999999,
+          "status": "CONFIRMED",
+          "inherited": false
+        }
+      ],
       "accountingScope": "run",
-      "attribution": "model"
+      "attribution": "model",
+      "archivedAt": "2026-12-13T17:40:36.141088+00:00",
+      "executionVerified": true
     },
     {
       "id": "deepseek-20-run-2",
