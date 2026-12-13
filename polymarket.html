@@ -266,7 +266,7 @@ h1{font-size:31px;line-height:1.08;margin:10px 0 14px}
 </div>
 </div></section>
 <section class="sec" id="chartSection" aria-labelledby="chartHeading"><div class="rail"><h2 id="chartHeading">Performance</h2></div><div class="col chart-panel">
-<div class="chart-head"><div class="chart-reading"><span class="reading-number" id="chartValue">—</span><span class="reading-time" id="chartTime">—</span></div><div class="chart-switches"><div class="segmented" aria-label="Chart measure"><button data-measure="equity" aria-pressed="true">Value</button><button data-measure="return" aria-pressed="false">Return</button><button data-measure="profit" aria-pressed="false">P&L</button></div><div class="range" aria-label="Chart time range"><button data-range="1" aria-pressed="false">1H</button><button data-range="6" aria-pressed="false">6H</button><button data-range="all" aria-pressed="true">All</button></div></div></div>
+<div class="chart-head"><div class="chart-reading"><span class="reading-number" id="chartValue">—</span><span class="reading-time" id="chartTime">—</span></div><div class="chart-switches"><div class="segmented" aria-label="Chart measure"><button data-measure="return" aria-pressed="true">Return</button><button data-measure="equity" aria-pressed="false">Value</button><button data-measure="profit" aria-pressed="false">P&L</button></div><div class="range" aria-label="Chart time range"><button data-range="1" aria-pressed="false">1H</button><button data-range="6" aria-pressed="false">6H</button><button data-range="all" aria-pressed="true">All</button></div></div></div>
 <svg class="chart" id="chart" viewBox="0 0 800 265" role="group" tabindex="0" aria-label="Portfolio history. Use left and right arrow keys to inspect recorded values."></svg>
 <div class="chart-controls"><div class="chart-note"><span class="line-key"></span><span id="chartNote">Recorded portfolio values</span></div></div>
 <div class="lanes-head"><h3 id="lanesHeading">Who traded when</h3><div class="lane-key"><span><i class="key-buy"></i>Buy</span><span><i class="key-sell"></i>Sell</span><span>Larger dot, larger trade</span><span>Select a dot for details</span></div></div>
@@ -310,10 +310,11 @@ const signed=x=>(x<0?'−':x>0?'+':'')+money(Math.abs(x));
 const pct=x=>!Number.isFinite(x)?'—':(x<0?'−':x>0?'+':'')+Math.abs(x).toFixed(2)+'%';
 const shares=x=>new Intl.NumberFormat('en-US',{maximumFractionDigits:4}).format(x);
 const cents=x=>x==null?'—':new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(x*100)+'¢';
-const dt=(s,full=false)=>new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',...(full?{day:'numeric',month:'short'}:{}),hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(s));
+const timeFormats=[false,true].map(full=>new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',...(full?{day:'numeric',month:'short'}:{}),hour:'2-digit',minute:'2-digit',hour12:false}));
+const dt=(s,full=false)=>timeFormats[full?1:0].format(new Date(s));
 const set=(id,v)=>$(id).textContent=v;
 let selectedRunId=new URLSearchParams(location.search).get('run');
-let data,team,tab='positions',measure='equity',range='all',sortKey='value',sortDirection=-1,points=[],chartGeometry,selected=-1,fetchFailed=false,resultFilter='all';
+let data,team,tab='positions',measure='return',range='all',sortKey='value',sortDirection=-1,points=[],chartGeometry,selected=-1,fetchFailed=false,resultFilter='all';
 function amount(p){return measure==='equity'?p.equity:measure==='return'?(p.equity/team.baseline-1)*100:p.equity-team.baseline}
 function formatAmount(x){return measure==='return'?pct(x):measure==='profit'?signed(x):money(x)}
 function validate(d){
@@ -369,8 +370,8 @@ function acceptSnapshot(next){
 }
 function selectRun(id){
  if(!data?.teams.some(t=>t.id===id))return;selectedRunId=id;team=data.teams.find(t=>t.id===id);
- $('#search').value='';$('#agentFilter').value='all';resultFilter='all';range='all';measure='equity';points=[];chartGeometry=null;selected=-1;
- $$('[data-result]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.result==='all'));$$('[data-range]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.range==='all'));$$('[data-measure]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.measure==='equity'));
+ $('#search').value='';$('#agentFilter').value='all';resultFilter='all';range='all';measure='return';points=[];chartGeometry=null;selected=-1;
+ $$('[data-result]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.result==='all'));$$('[data-range]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.range==='all'));$$('[data-measure]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.measure===measure));
  $('#detail').close();set('#chartHint','');$('#runSelect').value=id;switchTab('positions');render();updateStamp();
  const url=new URL(location.href);url.searchParams.set('run',id);history.replaceState(null,'',url)
 }
@@ -403,8 +404,67 @@ function render(){renderActivity();
  updateStamp()
 }
 function readPoint(i){if(!points.length)return;selected=Math.max(0,Math.min(points.length-1,i));const p=points[selected],value=amount(p);set('#chartValue',formatAmount(value));set('#chartTime',dt(p.time,true)+' UTC');$('#chartValue').classList.toggle('negative',measure!=='equity'&&value<0);$('#chartValue').classList.toggle('positive',measure!=='equity'&&value>0);const marker=$('#chartMarker');if(marker&&chartGeometry){marker.setAttribute('transform',`translate(${chartGeometry.x(p)},${chartGeometry.y(value)})`);marker.setAttribute('visibility','visible')}}
-function renderChart(){if(!team?.history.length||team.status==='not_started')return;const ordered=[...team.history].sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));const latest=Date.parse(ordered.at(-1).time);points=ordered.filter(p=>range==='all'||Date.parse(p.time)>=latest-Number(range)*3600000);if(!points.length)points=[ordered.at(-1)];const svg=$('#chart'),W=Math.max(280,svg.clientWidth),H=svg.clientHeight||265,L=W<520?86:98,R=17,T=20,B=34;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);const times=points.map(p=>Date.parse(p.time)),values=points.map(amount);let lo=Math.min(...values),hi=Math.max(...values);const pad=Math.max((hi-lo)*.25,measure==='return'?.2:.15);lo-=pad;hi+=pad;const t0=times[0],t1=Math.max(times.at(-1),t0+60000);const x=p=>L+(Date.parse(p.time)-t0)/(t1-t0)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);chartGeometry={x,y,W};const parts=[];for(let i=0;i<5;i++){const value=lo+(hi-lo)*i/4,yy=y(value);parts.push(`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/><text x="${L-10}" y="${yy+4}" text-anchor="end">${esc(measure==='return'?value.toFixed(1)+'%':money(value))}</text>`)}const start=measure==='equity'?team.baseline:0;if(start>lo&&start<hi)parts.push(`<line x1="${L}" x2="${W-R}" y1="${y(start)}" y2="${y(start)}" stroke="var(--axis)" stroke-dasharray="1 4"/>`);for(let i=0;i<3;i++){const t=t0+(t1-t0)*i/2;parts.push(`<text x="${L+(W-L-R)*i/2}" y="${H-5}" text-anchor="${i===0?'start':i===2?'end':'middle'}">${esc(dt(t))}</text>`)}if(points.length>1){for(let i=1;i<points.length;i++){const gap=Date.parse(points[i].time)-Date.parse(points[i-1].time)>7.5*60000;parts.push(`<path d="M${x(points[i-1])},${y(amount(points[i-1]))} L${x(points[i])},${y(amount(points[i]))}" fill="none" stroke="var(--accent)" stroke-width="2" ${gap?'stroke-dasharray="5 5"':''}/>`)} }parts.push(...points.map(p=>`<circle cx="${x(p)}" cy="${y(amount(p))}" r="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5"/>`));parts.push('<g id="chartMarker"><circle r="6" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/><circle r="2" fill="var(--accent)"/></g>');svg.innerHTML=parts.join('');svg.setAttribute('aria-label',`${points.length} recorded portfolio observations. Latest ${formatAmount(values.at(-1))}. Use left and right arrow keys to inspect.`);set('#chartNote',`${points.length} snapshots · dashed segments bridge gaps · dotted line marks the start`);renderLanes(t0,t1,W,L,R);readPoint(points.length-1)}
-
+function renderChart(){
+ if(!team?.history.length||team.status==='not_started')return;
+ const ordered=[...team.history].sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
+ const latest=Date.parse(ordered.at(-1).time);
+ points=ordered.filter(p=>range==='all'||Date.parse(p.time)>=latest-Number(range)*3600000);
+ const svg=$('#chart'),W=Math.max(280,svg.clientWidth),H=svg.clientHeight||265,L=W<520?86:98,R=17,T=20,B=34;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const times=points.map(p=>Date.parse(p.time)),values=points.map(amount);
+ const t0=times[0],t1=Math.max(times.at(-1),t0+60000),floor=H-B;
+ const min=Math.min(...values),max=Math.max(...values),start=measure==='equity'?team.baseline:0;
+ const raw=Math.max((max-min)/5,measure==='return'?.1:.05);
+ const unit=10**Math.floor(Math.log10(raw)),step=unit*[1,2,2.5,5,10].find(n=>n*unit>=raw);
+ const pad=Math.max(.3*step,(3*step-(max-min))/2);
+ const low=Math.ceil((min-pad)/step)*step,high=Math.floor((max+pad)/step)*step;
+ const x=p=>L+(Date.parse(p.time)-t0)/(t1-t0)*(W-L-R),y=v=>T+(max+pad-v)/(max-min+2*pad)*(floor-T);
+ const xs=points.map(x);
+ chartGeometry={x,y,W,xs};
+ const parts=[`<defs><linearGradient id="returnWash" x1="0" x2="0" y1="${T}" y2="${floor}" gradientUnits="userSpaceOnUse"><stop stop-color="var(--accent)" stop-opacity=".14"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>`];
+ const decimals=step<.1||Math.abs(step*10-Math.round(step*10))>.001?2:step<1?1:0;
+ for(let i=0;i<=Math.round((high-low)/step);i++){
+  const v=Number((low+i*step).toFixed(6)),yy=y(v);
+  const label=measure==='return'?v.toFixed(decimals)+'%':money(v);
+  parts.push(`<path d="M${L} ${yy}H${W-R}" stroke="var(--grid)"/><text x="${L-12}" y="${yy+4}" text-anchor="end">${esc(label)}</text>`);
+ }
+ if(y(start)>=T&&y(start)<=floor)parts.push(`<path d="M${L} ${y(start)}H${W-R}" stroke="var(--axis)" stroke-dasharray="2 4"/>`);
+ const ticks=W<520?2:4;
+ for(let i=0;i<=ticks;i++){
+  const t=t0+(t1-t0)*i/ticks;
+  parts.push(`<text x="${L+(W-L-R)*i/ticks}" y="${H-5}" text-anchor="${i===0?'start':i===ticks?'end':'middle'}">${esc(dt(t))}</text>`);
+ }
+ // Draw only between consecutive observations. No area fill across missing samples.
+ const coord=i=>xs[i].toFixed(2)+' '+y(values[i]).toFixed(2);
+ let first=0,gaps=0;
+ for(let i=1;i<=times.length;i++){
+  if(i<times.length&&times[i]-times[i-1]<=450000)continue;
+  const last=i-1;
+  let line='M'+coord(first);
+  for(let j=first+1;j<=last;j++)line+='L'+coord(j);
+  if(last>first)parts.push(`<path d="${line}V${floor}H${xs[first]}Z" fill="url(#returnWash)"/><path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`);
+  if(i<times.length){
+   gaps++;
+   parts.push(`<path d="M${coord(last)}L${coord(i)}" stroke="var(--accent)" stroke-opacity=".55" stroke-dasharray="4 5" fill="none"/>`);
+  }
+  first=i;
+ }
+ parts.push('<g id="chartMarker"><circle r="5" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/></g>');
+ svg.innerHTML=parts.join('');
+ svg.setAttribute('aria-label',`${points.length} recorded portfolio observations. Latest ${formatAmount(values.at(-1))}. Use left and right arrow keys to inspect.`);
+ $('.line-key').hidden=!gaps;
+ set('#chartNote','UTC'+(gaps?' · Dashes indicate missing observations':'')+(y(start)>=T&&y(start)<=floor?' · Dotted line marks the starting value':''));
+ renderLanes(t0,t1,W,L,R);
+ readPoint(points.length-1);
+}
+function inspectChart(e){
+ if(!chartGeometry||!points.length)return;
+ const {W,xs}=chartGeometry,rect=e.currentTarget.getBoundingClientRect(),px=(e.clientX-rect.left)*W/rect.width;
+ let a=0,b=xs.length-1;
+ while(a<b){const mid=(a+b)>>1;if(xs[mid]<px)a=mid+1;else b=mid}
+ const i=a&&px-xs[a-1]<xs[a]-px?a-1:a;
+ if(i!==selected)readPoint(i);
+}
 function renderClosedSummary(){const closed=team.closedPositions;set('#closedAllCount',closed.length);set('#closedProfitCount',closed.filter(p=>p.pnl>0).length);set('#closedLossCount',closed.filter(p=>p.pnl<0).length);const fresh=closed.filter(p=>!p.inherited).reduce((sum,p)=>sum+p.pnl,0),inherited=closed.filter(p=>p.inherited).reduce((sum,p)=>sum+p.pnl,0);$('#closedScope').innerHTML=`Opened this run: <strong class="${fresh<0?'negative':''}">${signed(fresh)}</strong>${closed.some(p=>p.inherited)?` · Carried over: <strong class="${inherited<0?'negative':''}">${signed(inherited)}</strong>`:''}`;}
 function renderAllocation(){$('#allocationMarkets').innerHTML=team.positions.map(p=>`<button class="allocation-market" data-market="${esc(p.marketId)}" title="${esc(p.market)}"><span class="allocation-top"><span class="allocation-title">${esc(p.market)}</span><strong>${money(p.value)}</strong></span><small>${esc(p.outcome)} · ${shares(p.shares)} shares</small><span class="allocation-track"><span style="width:${Math.max(0,Math.min(100,p.value/team.equity*100))}%"></span></span></button>`).join('')}
 function renderTable(){const positions=tab==='positions',closed=tab==='closed',q=$('#search').value.toLowerCase(),agent=$('#agentFilter').value;let rows=(positions?team.positions:closed?team.closedPositions:team.trades).filter(r=>r.market.toLowerCase().includes(q)&&(positions||closed||agent==='all'||r.agent===agent)&&(!closed||resultFilter==='all'||resultFilter==='profit'&&r.pnl>0||resultFilter==='loss'&&r.pnl<0));rows.sort((a,b)=>typeof a[sortKey]==='number'?(a[sortKey]-b[sortKey])*sortDirection:String(a[sortKey]??'').localeCompare(String(b[sortKey]??''))*sortDirection);const cols=positions?[['market','Market'],['shares','Shares'],['entry','Entry'],['price','Now'],['value','Value'],['pnl','Unrealized P&L']]:closed?[['market','Market'],['shares','Shares'],['entry','Entry'],['exit','Exit'],['closedAt','Closed · UTC'],['pnl','Realized P&L']]:[['market','Market'],['agent',team.agents?'Agent':'Model'],['side','Action'],['price','Price'],['value','Amount'],['time','Time · UTC']];$('#tableHead').innerHTML='<tr>'+cols.map(([key,label])=>`<th scope="col" ${sortKey===key?`aria-sort="${sortDirection===1?'ascending':'descending'}"`:''}><button data-sort="${key}">${label}${sortKey===key?(sortDirection===1?' ↑':' ↓'):''}</button></th>`).join('')+'</tr>';$('#tableBody').innerHTML=rows.length?rows.map(r=>`<tr data-market="${esc(r.marketId)}"><td class="market-cell"><button class="market-button" data-market="${esc(r.marketId)}" ${!positions&&!closed?`data-fill="${esc(r.id)}"`:''}>${esc(r.market)}</button><div class="market-meta"><span class="outcome" data-outcome="${esc(String(r.outcome).toLowerCase())}">${esc(r.outcome)}</span>${positions||closed?whoTraded(r.marketId):''}${r.inherited?'<span>Opened before run</span>':closed?'<span>Opened this run</span>':''}<span>View details</span></div></td>${positions?`<td data-label="Shares">${shares(r.shares)}</td><td data-label="Entry">${cents(r.entry)}</td><td data-label="Now">${cents(r.price)}</td><td data-label="Value">${money(r.value)}</td><td data-label="Unrealized P&L" class="${r.pnl<0?'negative':r.pnl>0?'positive':''}"><span class="result-value">${signed(r.pnl)}</span><span class="result-label">${r.pnl<0?'Unrealized loss':r.pnl>0?'Unrealized profit':'Break-even'}</span></td>`:closed?`<td data-label="Shares">${shares(r.shares)}</td><td data-label="Entry">${cents(r.entry)}</td><td data-label="Exit">${cents(r.exit)}</td><td data-label="Closed · UTC">${dt(r.closedAt)}<span class="subcell">${esc(new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(r.closedAt)))}</span></td><td data-label="Realized P&L" class="${r.pnl<0?'negative':r.pnl>0?'positive':''}"><span class="result-value">${signed(r.pnl)}</span><span class="result-label">${r.pnl<0?'Loss':r.pnl>0?'Profit':'Break-even'} · ${pct(r.returnPct)}</span></td>`:`<td data-label="Model"><span class="who">${agentIcon(r.agent)}${esc(r.agent)}</span></td><td data-label="Action"><span class="action ${r.side==='SELL'?'sell':''}">${esc(r.side.toLowerCase())}</span></td><td data-label="Price">${cents(r.price)}<span class="subcell">${shares(r.shares)} shares</span></td><td data-label="Gross amount">${money(r.value)}</td><td data-label="Time · UTC">${dt(r.time)}<span class="subcell">${esc(new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(r.time)))}</span></td>`}</tr>`).join(''):`<tr class="empty"><td colspan="6">${q||agent!=='all'||resultFilter!=='all'?'No results match these filters.':positions?'No open positions in this snapshot.':closed?'No closed positions yet.':'No completed trades yet.'}</td></tr>`;set('#tableCount',`${rows.length} ${positions||closed?'position'+(rows.length===1?'':'s'):'fill'+(rows.length===1?'':'s')} shown`);set('#tableNote',closed?'Realized P&L includes provider fee accounting.':positions?'Select a position to see its trades and performance.':'Select a trade to see the position and its result.');set('#tableCaption',positions?'Current open positions':closed?'Closed positions and realized gains or losses':'Executed trades during this run');$('#agentFilterLabel').hidden=positions||closed;$('#closedSummary').hidden=!closed;$('#ledgerPanel').setAttribute('aria-labelledby',positions?'positionsTab':closed?'closedTab':'tradesTab')}
@@ -418,7 +478,10 @@ $$('[data-measure]').forEach(b=>b.addEventListener('click',()=>{measure=b.datase
 $$('[data-range]').forEach(b=>b.addEventListener('click',()=>{range=b.dataset.range;$$('[data-range]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderChart()}));
 $$('[data-tab]').forEach(b=>{b.addEventListener('click',()=>switchTab(b.dataset.tab));b.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const tabs=['positions','closed','trades'];switchTab(tabs[(tabs.indexOf(tab)+(e.key==='ArrowRight'?1:2))%3]);$(`[data-tab="${tab}"]`).focus()}})});
 $('#search').addEventListener('input',()=>renderTable());$('#agentFilter').addEventListener('change',()=>renderTable());$('#tableHead').addEventListener('click',e=>{const b=e.target.closest('[data-sort]');if(!b)return;sortDirection=sortKey===b.dataset.sort?-sortDirection:-1;sortKey=b.dataset.sort;renderTable()});$('#tableBody').addEventListener('click',e=>{const fill=e.target.closest('[data-fill]'),b=e.target.closest('[data-market]');if(fill)openTrade(fill.dataset.fill);else if(b)openMarket(b.dataset.market)});$$('[data-info]').forEach(b=>b.addEventListener('click',()=>openInfo(b.dataset.info)));$('#detail .close').addEventListener('click',()=>$('#detail').close());$('#detail').addEventListener('click',e=>{if(e.target===$('#detail')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
-$('#chart').addEventListener('pointermove',e=>{if(!points.length)return;const rect=e.currentTarget.getBoundingClientRect(),px=(e.clientX-rect.left)/rect.width*chartGeometry.W;readPoint(points.reduce((best,p,i)=>Math.abs(chartGeometry.x(p)-px)<Math.abs(chartGeometry.x(points[best])-px)?i:best,0))});$('#chart').addEventListener('pointerleave',()=>readPoint(points.length-1));$('#chart').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();readPoint(selected+(e.key==='ArrowRight'?1:-1))}});
+$('#chart').addEventListener('pointermove',inspectChart);
+$('#chart').addEventListener('pointerdown',inspectChart);
+$('#chart').addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')readPoint(points.length-1)});
+$('#chart').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();readPoint(selected+(e.key==='ArrowRight'?1:-1))}});
 $('#dialogBody').addEventListener('click',e=>{const f=e.target.closest('[data-open-fill]');if(f)openTrade(f.dataset.openFill)});
 $('#lanes').addEventListener('click',e=>{const f=e.target.closest('[data-fill]');if(f)openTrade(f.dataset.fill)});
 $('#lanes').addEventListener('keydown',e=>{const f=e.target.closest('[data-fill]');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openTrade(f.dataset.fill)}});
