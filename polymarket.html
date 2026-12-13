@@ -188,13 +188,14 @@ h1{font-size:31px;line-height:1.08;margin:10px 0 14px}
 }
 /* Runs share the site's existing type, spacing and model colours. */
 .run-picker{display:flex;align-items:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+#runModel{width:auto}
 .run-picker label{font-size:14px;color:var(--ink-2)}
-.run-picker select{max-width:100%;width:320px;padding:12px 36px 12px 14px;font-size:16px;border-color:var(--line)}
+.run-picker select{max-width:100%;width:410px;padding:12px 36px 12px 14px;font-size:16px;border-color:var(--line)}
 .run-facts{margin:12px 0 0;color:var(--ink-2);font-size:14px}
 .pending-title{font-size:30px;font-weight:500;letter-spacing:-.03em;margin:0 0 10px}
 .pending-copy{color:var(--ink-2);font-size:17px;max-width:460px;margin:0;line-height:1.55}
 .archive-link{display:inline-block;margin-top:28px;font-size:15px;border-bottom:1px solid var(--ink);padding-bottom:4px}
-@media(max-width:700px){.run-picker{display:block}.run-picker label{display:block;margin-bottom:8px}.run-picker select{width:100%}.pending-title{font-size:26px}}
+@media(max-width:700px){.run-picker{display:block}.run-picker label{display:block;margin-bottom:8px}.run-picker select{width:100%}#runModel{width:100%;margin-bottom:8px}.pending-title{font-size:26px}}
 /* Activity uses the same frame, type and palette as the financial view. */
 :root{--feed-body:16px;--feed-small:13px;--feed-title:20px;--feed-gap:22px}
 #teamActivity{scroll-margin-top:calc(var(--bar-h) + 12px)}
@@ -248,7 +249,7 @@ h1{font-size:31px;line-height:1.08;margin:10px 0 14px}
 <div class="menu" id="menu"><a class="active" href="./#work">Our work</a><a href="./#about">About us</a><a href="./#contact">Contact</a></div>
 </header>
 <main class="wrap">
-<section class="intro"><div class="meta"><span class="kind">Experiment</span><span id="runMonth">2026.12</span><span id="setup"></span></div><h1>AI agents on Polymarket</h1><p>Follow the trades, positions and returns.</p><div class="run-picker"><label for="runSelect">Run</label><select id="runSelect" aria-label="Choose a run" disabled><option>Loading runs…</option></select></div><div class="status"><span id="runDates" hidden>Run <span id="started">—</span> to <span id="ends">—</span></span><span id="runState"></span><span id="localZone"></span><span class="stamp" id="stamp"><strong>Loading portfolio</strong></span></div></section>
+<section class="intro"><div class="meta"><span class="kind">Experiment</span><span id="runMonth">2026.12</span><span id="setup"></span></div><h1>AI agents on Polymarket</h1><p>Follow the trades, positions and returns.</p><div class="run-picker"><label for="runSelect">Run</label><select id="runModel" aria-label="Filter runs by model" hidden></select><select id="runSelect" aria-label="Choose a run" disabled><option>Loading runs…</option></select></div><div class="status"><span id="runDates" hidden>Run <span id="started">—</span> to <span id="ends">—</span></span><span id="runState"></span><span id="localZone"></span><span class="stamp" id="stamp"><strong>Loading portfolio</strong></span></div></section>
 <p id="notice" class="notice" role="status" hidden></p>
 <div id="loading" class="loading">Retrieving the latest recorded portfolio…</div>
 <div id="dashboard" hidden>
@@ -372,12 +373,53 @@ function executionLabel(t){
  if(Date.now()-Date.parse(a.updatedAt)>10*60000)return 'Status unavailable';
  return ({admitted:'Queued',restoring:'Restoring',running:'Running',exporting:'Finishing',paused:'Paused',failed:'Stopped',cleanup_failed:'Stopped',cancelled:'Stopped',completed:'Completed'})[a.runStatus]??'Status unavailable';
 }
+function runName(t){
+ const count=t.agentCount??t.models.length;
+ if(t.models.length>1)return t.name+' · '+count+' agents';
+ const model=t.id==='deepseek-20'||t.id==='deepseek-20-run-2'?t.models[0]:t.name;
+ return count>1?model+' × '+count:model;
+}
+const runDay=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const runTime=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit'});
+const runGroup=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric'});
+function renderPicker(){
+ const filter=$('#runModel'),picker=$('#runSelect');
+ const models=[...new Set(data.teams.flatMap(t=>t.models))].sort();
+ const chosen=data.teams.length>8&&team.models.includes(filter.value)?filter.value:'';
+ filter.hidden=data.teams.length<=8;
+ const choices='<option value="">All models</option>'+models.map(m=>`<option>${esc(m)}</option>`).join('');
+ if(filter.innerHTML!==choices)filter.innerHTML=choices;
+ filter.value=chosen;
+ const groups=new Map(),counts=new Map();
+ const start=t=>Date.parse(t.startedAt);
+ const runs=[...data.teams].sort((a,b)=>(start(b)||0)-(start(a)||0));
+ const key=t=>runName(t)+' '+runDay.format(start(t));
+ for(const t of runs)if(Number.isFinite(start(t)))counts.set(key(t),(counts.get(key(t))||0)+1);
+ for(const t of runs){
+  if(chosen&&!t.models.includes(chosen))continue;
+  const date=start(t),known=Number.isFinite(date);
+  const group=known?runGroup.format(date):'Unscheduled';
+  const when=known?runDay.format(date)+(counts.get(key(t))>1?' '+runTime.format(date):''):'';
+  const label=[runName(t),when,executionLabel(t)].filter(Boolean).join(' · ');
+  if(!groups.has(group))groups.set(group,[]);
+  groups.get(group).push(`<option value="${esc(t.id)}">${esc(label)}</option>`);
+ }
+ const html=[...groups].map(([month,items])=>`<optgroup label="${esc(month)}">${items.join('')}</optgroup>`).join('');
+ if(picker.innerHTML!==html)picker.innerHTML=html;
+ picker.value=team.id;picker.disabled=false;
+}
+$('#runModel').addEventListener('change',e=>{
+ const model=e.target.value;
+ if(!model||team.models.includes(model))return renderPicker();
+ const newest=data.teams.filter(t=>t.models.includes(model)).sort((a,b)=>Date.parse(b.startedAt)-Date.parse(a.startedAt))[0];
+ if(newest)selectRun(newest.id);
+});
 function renderRun(){
  if(!team)return;
  const now=Date.now(),a=Date.parse(team.startedAt),b=Date.parse(team.endsAt),known=b>a,label=executionLabel(team);
  $('#runDates').hidden=!known;
  set('#runState',label+(label==='Running'&&known&&b>now?` · ends in ${span(b-now)}`:''));
- for(const option of $('#runSelect').options){const t=data.teams.find(t=>t.id===option.value);if(t)option.textContent=t.name+' · '+executionLabel(t)}
+ renderPicker();
 }
 function tradeLabel(f){return f.agent+' · '+f.side.toLowerCase()+' '+f.outcome+' · '+money(f.value)+' · '+dt(f.time)}
 /* One row per model, in its colour, on the same time axis as the chart above. A filled dot is a buy, a ring is a sell; the larger the trade, the larger the dot. Dots that would hide each other step up or down inside the row. */
@@ -392,7 +434,7 @@ function acceptSnapshot(next){
  if(previous)for(let i=0;i<data.teams.length;i++){const incoming=data.teams[i],saved=previous.teams.find(t=>t.id===incoming.id&&t.runId===incoming.runId&&t.startedAt===incoming.startedAt&&t.baseline===incoming.baseline);if(saved&&(saved.status==='completed'||Date.parse(saved.updatedAt)>Date.parse(incoming.updatedAt??next.updatedAt)))data.teams[i]=saved}
  selectedRunId=data.teams.some(t=>t.id===selectedRunId)?selectedRunId:data.defaultRunId??data.teams[0].id;
  team=data.teams.find(t=>t.id===selectedRunId)??data.teams[0];selectedRunId=team.id;
- $('#runSelect').innerHTML=data.teams.map(t=>`<option value="${esc(t.id)}">${esc(t.name)} · ${t.status==='completed'?'Completed':t.status==='not_started'?'Not started':'Live'}</option>`).join('');$('#runSelect').value=team.id;$('#runSelect').disabled=false;render()
+ render()
 }
 function selectRun(id){
  if(!data?.teams.some(t=>t.id===id))return;selectedRunId=id;team=data.teams.find(t=>t.id===id);
@@ -418,14 +460,14 @@ function updateStamp(){
  if(['completed','cancelled','failed','cleanup_failed'].includes(team.status)){$('#stamp').innerHTML=`<strong>Archived snapshot</strong>${esc(dt(recorded,true))}`;return}
  const old=Date.now()-Date.parse(recorded)>10*60000;$('#stamp').innerHTML=`<strong><span class="dot"></span>${fetchFailed?'Refresh unavailable':old?'Last available snapshot':'Latest snapshot'}</strong>${esc(dt(recorded,true))}`;
 }
-function renderResults(){const delta=team.equity-team.baseline;$('#loading').hidden=true;$('#dashboard').hidden=false;set('#teamName',team.name);$('#models').innerHTML=teamChips();set('#setup',`${team.agentCount??team.models.length} agent${team.agentCount===1?'':'s'}, ${team.models.length} model${team.models.length===1?'':'s'}`);if(Number.isFinite(Date.parse(team.startedAt)))set('#runMonth',localMonth(team.startedAt));renderRun();renderClosed();set('#equity',money(team.equity));set('#return',pct(delta/team.baseline*100));$('#return').classList.toggle('negative',delta<0);$('#return').classList.toggle('positive',delta>0);set('#profit',signed(delta)+' since start');set('#positionValue',money(team.positionValue));set('#cash',money(team.cash));set('#positionCount',team.positions.length+' open position'+(team.positions.length===1?'':'s'));const allocation=team.equity>0?team.positionValue/team.equity*100:0;$('#allocation').style.width=Math.max(0,Math.min(100,allocation))+'%';set('#allocatedPercent',allocation.toFixed(1)+'%');set('#cashPercent',(team.equity>0?team.cash/team.equity*100:0).toFixed(1)+'%');set('#started',dt(team.startedAt,true));set('#ends',dt(team.endsAt,true));set('#fillCount',team.trades.length);set('#openCount',team.positions.length);set('#tradeCount',team.trades.length);set('#closedCount',team.closedPositions.length);renderClosedSummary();renderAllocation();const previous=$('#agentFilter').value;$('#agentFilter').innerHTML=`<option value="all">All ${team.agents?'agents':'models'}</option>`+roster().map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');$('#agentFilter').value=roster().includes(previous)?previous:'all';set('#methodText',team.agentCount===1?`Portfolio value is cash plus the marked value of open positions. Return is the change from the starting wallet value of ${money(team.baseline)}.`:`This team shares one wallet. Portfolio value is cash plus the marked value of open positions. The starting wallet was worth ${money(team.baseline)}, including ${money(team.baselineCash??team.history[0].cash)} in cash and positions carried over from before this run. Return is the change from that starting value, not from the $${team.budget} team budget. Deposits or withdrawals during the run would require a return adjustment. Trade attribution identifies the submitting model; it does not create separate model portfolios.`);renderChart();renderTable()}
+function renderResults(){const delta=team.equity-team.baseline;$('#loading').hidden=true;$('#dashboard').hidden=false;set('#teamName',runName(team));$('#models').innerHTML=teamChips();set('#setup',`${team.agentCount??team.models.length} agent${team.agentCount===1?'':'s'}, ${team.models.length} model${team.models.length===1?'':'s'}`);if(Number.isFinite(Date.parse(team.startedAt)))set('#runMonth',localMonth(team.startedAt));renderRun();renderClosed();set('#equity',money(team.equity));set('#return',pct(delta/team.baseline*100));$('#return').classList.toggle('negative',delta<0);$('#return').classList.toggle('positive',delta>0);set('#profit',signed(delta)+' since start');set('#positionValue',money(team.positionValue));set('#cash',money(team.cash));set('#positionCount',team.positions.length+' open position'+(team.positions.length===1?'':'s'));const allocation=team.equity>0?team.positionValue/team.equity*100:0;$('#allocation').style.width=Math.max(0,Math.min(100,allocation))+'%';set('#allocatedPercent',allocation.toFixed(1)+'%');set('#cashPercent',(team.equity>0?team.cash/team.equity*100:0).toFixed(1)+'%');set('#started',dt(team.startedAt,true));set('#ends',dt(team.endsAt,true));set('#fillCount',team.trades.length);set('#openCount',team.positions.length);set('#tradeCount',team.trades.length);set('#closedCount',team.closedPositions.length);renderClosedSummary();renderAllocation();const previous=$('#agentFilter').value;$('#agentFilter').innerHTML=`<option value="all">All ${team.agents?'agents':'models'}</option>`+roster().map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');$('#agentFilter').value=roster().includes(previous)?previous:'all';set('#methodText',team.agentCount===1?`Portfolio value is cash plus the marked value of open positions. Return is the change from the starting wallet value of ${money(team.baseline)}.`:`This team shares one wallet. Portfolio value is cash plus the marked value of open positions. The starting wallet was worth ${money(team.baseline)}, including ${money(team.baselineCash??team.history[0].cash)} in cash and positions carried over from before this run. Return is the change from that starting value, not from the $${team.budget} team budget. Deposits or withdrawals during the run would require a return adjustment. Trade attribution identifies the submitting model; it does not create separate model portfolios.`);renderChart();renderTable()}
 function render(){renderActivity();
  const pending=team.status==='not_started';$('#loading').hidden=true;$('#dashboard').hidden=false;
  for(const id of ['performance','chartSection','activity','methodSection'])$('#'+id).hidden=pending;
  $('#pendingRun').hidden=!pending;
  const hours=team.durationHours??Math.round((Date.parse(team.endsAt)-Date.parse(team.startedAt))/3600000);
  set('#teamHeading',team.agentCount===1?'The agent':'The team');set('#runFacts',`${team.agentCount??team.models.length} agent${team.agentCount===1?'':'s'} · ${hours} hours · ${money(team.budget)} ${team.agentCount===1?'':'team '}budget`);
- if(pending){set('#teamName',team.name);$('#models').innerHTML=teamChips();set('#setup',`${team.agentCount} agents, one model`);set('#runMonth','');renderRun();points=[];chartGeometry=null}
+ if(pending){set('#teamName',runName(team));$('#models').innerHTML=teamChips();set('#setup',`${team.agentCount} agents, one model`);set('#runMonth','');renderRun();points=[];chartGeometry=null}
  else {renderResults();set('#closedAccounting',team.accountingScope==='run'?'Closed-position P&L is the change in the provider’s realized accounting during this run, including fees. Earlier runs’ realized results are excluded. Positions carried in at the start are marked separately.':'Closed-position P&L comes from the provider’s realized accounting, including its fee treatment. It covers the whole holding period; positions opened before this run are marked separately.');if(team.status==='completed')set('#methodText',$('#methodText').textContent+' This archive is frozen. The chart ends with the last observation before the run deadline; the archived portfolio snapshot was retrieved '+dt(team.updatedAt,true)+'.');}
  updateStamp()
 }
