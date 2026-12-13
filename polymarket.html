@@ -339,6 +339,7 @@ function span(ms){const m=Math.max(0,Math.round(ms/60000)),h=Math.floor(m/60);re
 function executionLabel(t){
  if(t.status==='not_started')return 'Not started';
  if(t.status==='completed')return 'Completed';
+ if(['cancelled','failed','cleanup_failed'].includes(t.status))return 'Stopped';
  const a=activityCache.get(t.runId);
  if(!a?.runStatus)return 'Checking status';
  if(Date.now()-Date.parse(a.updatedAt)>10*60000)return 'Status unavailable';
@@ -387,7 +388,7 @@ function updateStamp(){
  if(!team){set('#stamp','Waiting for run data');return}
  if(team.status==='not_started'){set('#stamp','');return}
  const recorded=team.updatedAt??data.updatedAt;
- if(team.status==='completed'){$('#stamp').innerHTML=`<strong>Archived snapshot</strong>${esc(dt(recorded,true))} UTC`;return}
+ if(['completed','cancelled','failed','cleanup_failed'].includes(team.status)){$('#stamp').innerHTML=`<strong>Archived snapshot</strong>${esc(dt(recorded,true))} UTC`;return}
  const old=Date.now()-Date.parse(recorded)>10*60000;$('#stamp').innerHTML=`<strong><span class="dot"></span>${fetchFailed?'Refresh unavailable':old?'Last available snapshot':'Latest snapshot'}</strong>${esc(dt(recorded,true))} UTC`;
 }
 function renderResults(){const delta=team.equity-team.baseline;$('#loading').hidden=true;$('#dashboard').hidden=false;set('#teamName',team.name);$('#models').innerHTML=teamChips();set('#setup',`${team.agentCount??team.models.length} agent${team.agentCount===1?'':'s'}, ${team.models.length} model${team.models.length===1?'':'s'}`);if(Number.isFinite(Date.parse(team.startedAt)))set('#runMonth',team.startedAt.slice(0,7).replace('-','.'));renderRun();renderClosed();set('#equity',money(team.equity));set('#return',pct(delta/team.baseline*100));$('#return').classList.toggle('negative',delta<0);$('#return').classList.toggle('positive',delta>0);set('#profit',signed(delta)+' since start');set('#positionValue',money(team.positionValue));set('#cash',money(team.cash));set('#positionCount',team.positions.length+' open position'+(team.positions.length===1?'':'s'));const allocation=team.equity>0?team.positionValue/team.equity*100:0;$('#allocation').style.width=Math.max(0,Math.min(100,allocation))+'%';set('#allocatedPercent',allocation.toFixed(1)+'%');set('#cashPercent',(team.equity>0?team.cash/team.equity*100:0).toFixed(1)+'%');set('#started',dt(team.startedAt,true)+' UTC');set('#ends',dt(team.endsAt,true)+' UTC');set('#fillCount',team.trades.length);set('#openCount',team.positions.length);set('#tradeCount',team.trades.length);set('#closedCount',team.closedPositions.length);renderClosedSummary();renderAllocation();const previous=$('#agentFilter').value;$('#agentFilter').innerHTML=`<option value="all">All ${team.agents?'agents':'models'}</option>`+roster().map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');$('#agentFilter').value=roster().includes(previous)?previous:'all';set('#methodText',team.agentCount===1?`Portfolio value is cash plus the marked value of open positions. Return is the change from the starting wallet value of ${money(team.baseline)}.`:`This team shares one wallet. Portfolio value is cash plus the marked value of open positions. The starting wallet was worth ${money(team.baseline)}, including ${money(team.baselineCash??team.history[0].cash)} in cash and positions carried over from before this run. Return is the change from that starting value, not from the $${team.budget} team budget. Deposits or withdrawals during the run would require a return adjustment. Trade attribution identifies the submitting model; it does not create separate model portfolios.`);renderChart();renderTable()}
@@ -470,7 +471,7 @@ function renderActivity(){
  if(activityRun!==(team.runId??team.id))resetActivity();
  const a=activityCache.get(team.runId),list=$('#feedList'),summary=$('#feedOverview');
  $$('[data-feed-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.feedMode===activityMode));
- if(!a){summary.hidden=true;list.innerHTML='<li class="feed-empty">'+(team.status==='completed'?'No activity feed has been published for this archived run.':'Activity will appear here when records are available.')+'</li>';set('#feedStatus',activityFailed?'Activity refresh unavailable. Financial data updates separately.':'');set('#feedCount','');$('#feedMore').hidden=true;return}
+ if(!a){summary.hidden=true;list.innerHTML='<li class="feed-empty">'+(['completed','cancelled','failed','cleanup_failed'].includes(team.status)?'No saved activity is available for this run.':'Activity will appear here when records are available.')+'</li>';set('#feedStatus',activityFailed?'Activity refresh unavailable. Financial data updates separately.':'');set('#feedCount','');$('#feedMore').hidden=true;return}
  const stale=Date.now()-Date.parse(a.updatedAt)>10*60000;
  set('#feedStatus',(activityFailed?'Refresh unavailable · showing saved activity. ':stale?'Saved activity · ':'Activity as of ')+dt(a.updatedAt,true)+' UTC. Agent statements may be mistaken.');
  const signature=JSON.stringify([a.updatedAt,a.summary,a.events.length,activityMode,$('#feedAgent').value,$('#feedMarket').value,activityLimit]);
