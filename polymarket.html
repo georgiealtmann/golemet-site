@@ -448,7 +448,7 @@ async function load(){if(fetching)return;fetching=true;try{
  for(const run of data.teams.filter(t=>t.status==='running'&&t.runId&&t.feedUrl)){
   const live=await fetchSnapshot(run.feedUrl),match=live.teams.find(t=>t.runId===run.runId&&t.id===run.id&&t.startedAt===run.startedAt&&t.baseline===run.baseline);
   if(!match)throw Error('Run identity mismatch');
-  if(Date.parse(match.updatedAt??live.updatedAt)>Date.parse(run.updatedAt??data.updatedAt)||(match.status==='completed'&&Date.parse(match.updatedAt??live.updatedAt)>=Date.parse(run.updatedAt??data.updatedAt))){Object.assign(run,match);const option=[...$('#runSelect').options].find(o=>o.value===run.id);if(option)option.textContent=run.name+' · '+(run.status==='completed'?'Completed':'Live');if(team.id===run.id){team=run;render()}}
+  if(Date.parse(match.updatedAt??live.updatedAt)>Date.parse(run.updatedAt??data.updatedAt)||(match.status==='completed'&&Date.parse(match.updatedAt??live.updatedAt)>=Date.parse(run.updatedAt??data.updatedAt))){Object.assign(run,match);if(team.id===run.id){team=run;render()}else renderPicker()}
  }
  $('#notice').hidden=true;
  }catch(e){fetchFailed=true;$('#notice').hidden=false;set('#notice',data?'Refresh is temporarily unavailable. Showing the saved run records.':'Run data is temporarily unavailable. This page will retry automatically.');$('#loading').hidden=true}finally{fetching=false;updateStamp()}}
