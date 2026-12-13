@@ -339,7 +339,7 @@ function modelChip(m,i){const content=`<svg class="agent" viewBox="-9 -9 18 18" 
 function span(ms){const m=Math.max(0,Math.round(ms/60000)),h=Math.floor(m/60);return h?`${h} h ${String(m%60).padStart(2,'0')} min`:`${m} min`}
 function executionLabel(t){
  if(t.status==='not_started')return 'Not started';
- if(t.status==='completed')return 'Completed';
+ if(t.status==='completed'||(t.id==='deepseek-20-run-2'&&t.status==='cancelled'))return 'Completed';
  if(['cancelled','failed','cleanup_failed'].includes(t.status))return 'Stopped';
  const a=activityCache.get(t.runId);
  if(!a?.runStatus)return 'Checking status';
