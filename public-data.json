@@ -1,10 +1,90 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-14T13:39:05.589775+00:00",
+  "updatedAt": "2026-12-14T14:13:33.763324+00:00",
   "currency": "USD",
   "refreshSeconds": 300,
-  "defaultRunId": "carbon-2",
+  "defaultRunId": "carbon-250",
   "teams": [
+    {
+      "id": "carbon-250",
+      "runId": "454c0636-0814-49f5-a822-63860004ad87",
+      "name": "Gemini 4 Carbon · $250",
+      "models": [
+        "Carbon"
+      ],
+      "agentCount": 1,
+      "durationHours": 12,
+      "budget": 250,
+      "startedAt": "2026-12-14T13:54:53.313096+00:00",
+      "endsAt": "2026-12-15T01:54:53.313096+00:00",
+      "baseline": 250.370618,
+      "baselineCash": 250.361718,
+      "baselineObservedAt": "2026-12-14T13:54:57.513661+00:00",
+      "feedUrl": "https://albanie-c8-jennifer-ares--golemet-polymarket-c250-public-feed.us-east.modal.run/snapshot.json",
+      "status": "running",
+      "updatedAt": "2026-12-14T14:13:33.763324+00:00",
+      "equity": 250.370618,
+      "cash": 250.361718,
+      "positionValue": 0.0089,
+      "positionsUpdatedAt": "2026-12-14T14:13:34.370649+00:00",
+      "history": [
+        {
+          "time": "2026-12-14T13:54:57.513661+00:00",
+          "equity": 250.370618,
+          "cash": 250.361718
+        },
+        {
+          "time": "2026-12-14T14:13:33.763324+00:00",
+          "equity": 250.370618,
+          "cash": 250.361718
+        }
+      ],
+      "positions": [],
+      "closedPositions": [],
+      "trades": [],
+      "accountingScope": "run",
+      "attribution": "model"
+    },
+    {
+      "id": "carbon-50",
+      "runId": "15f428ce-dd0d-4805-abd4-2e11a80b58f6",
+      "name": "Gemini 4 Carbon · $50",
+      "models": [
+        "Carbon"
+      ],
+      "agentCount": 1,
+      "durationHours": 12,
+      "budget": 50,
+      "startedAt": "2026-12-14T13:54:52.499682+00:00",
+      "endsAt": "2026-12-15T01:54:52.499682+00:00",
+      "baseline": 263.341338,
+      "baselineCash": 263.341338,
+      "baselineObservedAt": "2026-12-14T13:54:56.648776+00:00",
+      "feedUrl": "https://albanie-c8-jennifer-ares--golemet-polymarket-c50-public-feed.us-east.modal.run/snapshot.json",
+      "status": "running",
+      "updatedAt": "2026-12-14T14:13:33.625926+00:00",
+      "equity": 263.341338,
+      "cash": 263.341338,
+      "positionValue": 0.0,
+      "positionsUpdatedAt": "2026-12-14T14:13:34.236744+00:00",
+      "history": [
+        {
+          "time": "2026-12-14T13:54:56.648776+00:00",
+          "equity": 263.341338,
+          "cash": 263.341338
+        },
+        {
+          "time": "2026-12-14T14:13:33.625926+00:00",
+          "equity": 263.341338,
+          "cash": 263.341338
+        }
+      ],
+      "positions": [],
+      "closedPositions": [],
+      "trades": [],
+      "accountingScope": "run",
+      "attribution": "model"
+    },
     {
       "id": "carbon-2",
       "runId": "98b7f824-0a12-489d-9a4e-b44ca8d09717",
