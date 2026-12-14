@@ -1,10 +1,50 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-14T01:25:03.493949+00:00",
+  "updatedAt": "2026-12-14T02:02:02.146843+00:00",
   "currency": "USD",
   "refreshSeconds": 300,
-  "defaultRunId": "astra",
+  "defaultRunId": "fable",
   "teams": [
+    {
+      "id": "fable",
+      "runId": "3073c5de-829a-4a38-950e-1c9a8901c5f3",
+      "name": "Claude Fable 5.2",
+      "models": [
+        "Fable"
+      ],
+      "agentCount": 1,
+      "durationHours": 12,
+      "budget": 250,
+      "startedAt": "2026-12-14T02:00:10.011320+00:00",
+      "endsAt": "2026-12-14T14:00:10.011320+00:00",
+      "baseline": 263.341338,
+      "baselineCash": 263.341338,
+      "baselineObservedAt": "2026-12-14T02:00:45.880683+00:00",
+      "feedUrl": "https://albanie-c8-jennifer-ares--golemet-polymarket-public-feed.us-east.modal.run/snapshot.json",
+      "status": "running",
+      "updatedAt": "2026-12-14T02:02:02.146843+00:00",
+      "equity": 263.341338,
+      "cash": 263.341338,
+      "positionValue": 0.0,
+      "positionsUpdatedAt": "2026-12-14T02:02:02.969028+00:00",
+      "history": [
+        {
+          "time": "2026-12-14T02:00:45.880683+00:00",
+          "equity": 263.341338,
+          "cash": 263.341338
+        },
+        {
+          "time": "2026-12-14T02:02:02.146843+00:00",
+          "equity": 263.341338,
+          "cash": 263.341338
+        }
+      ],
+      "positions": [],
+      "closedPositions": [],
+      "trades": [],
+      "accountingScope": "run",
+      "attribution": "model"
+    },
     {
       "id": "astra",
       "runId": "e79285c8-7416-44b4-88df-636d0b5a999c",
