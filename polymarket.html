@@ -590,7 +590,7 @@ function acceptActivity(next){
 async function loadActivity(){
  if(activityFetching||!data)return;activityFetching=true;
  try{
-  const runs=data.teams.filter(t=>t.status==='running'&&t.runId&&t.feedUrl);
+  const runs=data.teams.filter(t=>t.runId&&t.feedUrl&&(t.status==='running'||(t.executionStatus&&!activityCache.has(t.runId))));
   const fallback=readActivity('./activity-data.json').then(acceptActivity).catch(()=>{});
   await Promise.all([fallback,...runs.map(async run=>{
    try{
